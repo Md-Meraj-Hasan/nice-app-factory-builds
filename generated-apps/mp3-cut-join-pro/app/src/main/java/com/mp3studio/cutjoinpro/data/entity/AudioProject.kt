@@ -6,7 +6,7 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "audio_projects")
 data class AudioProject(
     @PrimaryKey(autoGenerate = true)
-    val id: Long = 0L,
+    val id: String,
     val title: String,
     val contentUri: String,
     val externalPath: String,

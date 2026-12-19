@@ -27,8 +27,8 @@ class ExportLogsActivity : AppCompatActivity() {
                 Snackbar.make(binding.root, "Selected: ${item.title}", Snackbar.LENGTH_SHORT).show()
             }
         )
-        binding.listExportLogs.layoutManager = LinearLayoutManager(this)
-        binding.listExportLogs.adapter = adapter
+        binding.list_export_logs.layoutManager = LinearLayoutManager(this)
+        binding.list_export_logs.adapter = adapter
         adapter.submitList(listOf(
             UiRecord(1L, "Podcast_Ep12_Trim.mp3 (42 MB)", "Saved locally · Ready"),
             UiRecord(2L, "Bhajan_Mix_Joined.mp3 (118 MB)", "Saved locally · Ready"),
@@ -38,27 +38,27 @@ class ExportLogsActivity : AppCompatActivity() {
             UiRecord(6L, "Interview_Final_Edit.mp3 (63 MB)", "Saved locally · Ready")
         ))
 
-        binding.inputSearchLogs.doOnTextChanged { text, _, _, _ ->
+        binding.input_search_logs.doOnTextChanged { text, _, _, _ ->
             adapter.filter(text?.toString().orEmpty())
         }
 
-        binding.cardLoggerHealth.setOnClickListener {
+        binding.card_logger_health.setOnClickListener {
             Snackbar.make(binding.root, "Safe Logger v2: Nullable URI + NonCancellable Writes + Auto Rollback Active", Snackbar.LENGTH_SHORT).show()
         }
 
-        binding.btnRetryFailedExport.setOnClickListener {
+        binding.btn_retry_failed_export.setOnClickListener {
             startActivity(Intent(this, CutAudioActivity::class.java))
         }
 
-        binding.btnShareDiagnosticLog.setOnClickListener {
+        binding.btn_share_diagnostic_log.setOnClickListener {
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
-                putExtra(Intent.EXTRA_TEXT, "MP3 Cut & Join Pro — Fast, smooth standalone Kotlin MP3 Cutter and Joiner engineered for large audio files using chunked 64KB streaming buffers, SAF file picker, Media3 playback preview, resilient Room export/failed-log diagnostics, atomic MediaStore saving to external storage, and safe WorkManager background exports.")
+                putExtra(Intent.EXTRA_TEXT, "MP3 Cut & Join Pro — Fast, smooth standalone Kotlin MP3 Cutter and Joiner engineered for large audio files using chunked 64KB streaming buffers, dual Local Storage File Picker (MediaStore Audio Browser + SAF document picker with persistable URIs), MP3 frame-sync cutting & ID3v2/VBR Xing header repair, Media3 playback preview, atomic Scoped Storage MediaStore saving, WorkManager background exports, and resilient Room diagnostics.")
             }
             startActivity(Intent.createChooser(shareIntent, "Share MP3 Cut & Join Pro"))
         }
 
-        binding.btnClearFailedLogs.setOnClickListener {
+        binding.btn_clear_failed_logs.setOnClickListener {
             Snackbar.make(binding.root, "Clear Resolved Failed Logs", Snackbar.LENGTH_SHORT).show()
         }
     }
