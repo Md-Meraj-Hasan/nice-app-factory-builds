@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_md">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar_library"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorSurface"
+        app:title="Saved MP3 Library"
+        app:titleCentered="false"
+        app:titleTextColor="?attr/colorOnSurface" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        app:boxCornerRadiusTopStart="@dimen/control_radius"
+        app:boxCornerRadiusTopEnd="@dimen/control_radius"
+        app:boxCornerRadiusBottomStart="@dimen/control_radius"
+        app:boxCornerRadiusBottomEnd="@dimen/control_radius"
+        android:hint="Type file name or size...">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/input_search_library"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:singleLine="true" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabs_library_categories"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        app:tabMode="scrollable">
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="All Saved, Cut Only, Joined Only" />
+    </com.google.android.material.tabs.TabLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/list_saved_mp3s"
+        android:layout_width="match_parent"
+        android:layout_height="260dp"
+        android:layout_marginTop="12dp"
+        android:clipToPadding="false"
+        android:contentDescription="External Storage Files (Music/MP3CutPro)"
+        tools:listitem="@layout/item_record" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_play_selected"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Play Selected MP3"
+        app:cornerRadius="@dimen/control_radius" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_share_selected"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Share Output File"
+        app:cornerRadius="@dimen/control_radius" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
