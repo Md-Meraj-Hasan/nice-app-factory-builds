@@ -80,6 +80,15 @@
         app:cornerRadius="@dimen/control_radius" />
 
     <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_rescan_storage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Rescan MediaStore &amp; Clean Stale Entries"
+        app:cornerRadius="@dimen/control_radius" />
+
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_open_export_logs"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

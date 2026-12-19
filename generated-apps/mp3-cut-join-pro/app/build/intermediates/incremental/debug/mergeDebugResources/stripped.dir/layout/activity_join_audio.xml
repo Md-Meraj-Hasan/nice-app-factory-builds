@@ -126,6 +126,15 @@
     </LinearLayout>
 
     <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_browse_local_join"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Browse Local Storage (Multi-Select MP3)"
+        app:cornerRadius="@dimen/control_radius" />
+
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_add_files_join"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -142,6 +151,15 @@
         android:clipToPadding="false"
         android:contentDescription="Audio Clips Merge Queue (Drag to reorder, swipe to remove)"
         tools:listitem="@layout/item_record" />
+
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/switch_strip_id3_vbr"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Auto-Strip Duplicate ID3v2 &amp; Rebuild VBR/Xing Header"
+        android:textAppearance="?attr/textAppearanceBodyLarge" />
 
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/chips_join_mode"
@@ -180,9 +198,18 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:text="Saves atomically to Music/MP3CutPro via MediaStore IS_PENDING and logs detailed diagnostics to Export Logs if interrupted."
+        android:text="Saves atomically to your selected MediaStore folder (default Music/MP3CutPro) via IS_PENDING and logs full diagnostics to Export Logs if interrupted."
         android:textAppearance="?attr/textAppearanceBodyLarge"
         android:textSize="15sp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_clear_join_queue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Clear Queue &amp; Reset Order"
+        app:cornerRadius="@dimen/control_radius" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_export_join"

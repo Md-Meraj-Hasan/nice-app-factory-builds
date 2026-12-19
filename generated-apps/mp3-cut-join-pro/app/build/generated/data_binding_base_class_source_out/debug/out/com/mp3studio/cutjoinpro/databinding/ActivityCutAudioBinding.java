@@ -4,6 +4,7 @@ package com.mp3studio.cutjoinpro.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.widget.NestedScrollView;
@@ -26,6 +27,9 @@ public final class ActivityCutAudioBinding implements ViewBinding {
   private final NestedScrollView rootView;
 
   @NonNull
+  public final MaterialButton btnBrowseLocalCut;
+
+  @NonNull
   public final MaterialButton btnExportCut;
 
   @NonNull
@@ -33,6 +37,9 @@ public final class ActivityCutAudioBinding implements ViewBinding {
 
   @NonNull
   public final MaterialButton btnPreviewCut;
+
+  @NonNull
+  public final MaterialButton btnResetTrim;
 
   @NonNull
   public final MaterialCardView cardSelectedFileCut;
@@ -53,28 +60,35 @@ public final class ActivityCutAudioBinding implements ViewBinding {
   public final TextInputEditText inputStartTime;
 
   @NonNull
+  public final LinearLayout statCutMetrics;
+
+  @NonNull
   public final MaterialSwitch switchFadeEffect;
 
   @NonNull
   public final MaterialToolbar toolbarCut;
 
   private ActivityCutAudioBinding(@NonNull NestedScrollView rootView,
-      @NonNull MaterialButton btnExportCut, @NonNull MaterialButton btnPickMp3Cut,
-      @NonNull MaterialButton btnPreviewCut, @NonNull MaterialCardView cardSelectedFileCut,
+      @NonNull MaterialButton btnBrowseLocalCut, @NonNull MaterialButton btnExportCut,
+      @NonNull MaterialButton btnPickMp3Cut, @NonNull MaterialButton btnPreviewCut,
+      @NonNull MaterialButton btnResetTrim, @NonNull MaterialCardView cardSelectedFileCut,
       @NonNull ChipGroup chipsCutQuality, @NonNull ShapeableImageView imgWaveformPreview,
       @NonNull TextInputEditText inputCutOutputName, @NonNull TextInputEditText inputEndTime,
-      @NonNull TextInputEditText inputStartTime, @NonNull MaterialSwitch switchFadeEffect,
-      @NonNull MaterialToolbar toolbarCut) {
+      @NonNull TextInputEditText inputStartTime, @NonNull LinearLayout statCutMetrics,
+      @NonNull MaterialSwitch switchFadeEffect, @NonNull MaterialToolbar toolbarCut) {
     this.rootView = rootView;
+    this.btnBrowseLocalCut = btnBrowseLocalCut;
     this.btnExportCut = btnExportCut;
     this.btnPickMp3Cut = btnPickMp3Cut;
     this.btnPreviewCut = btnPreviewCut;
+    this.btnResetTrim = btnResetTrim;
     this.cardSelectedFileCut = cardSelectedFileCut;
     this.chipsCutQuality = chipsCutQuality;
     this.imgWaveformPreview = imgWaveformPreview;
     this.inputCutOutputName = inputCutOutputName;
     this.inputEndTime = inputEndTime;
     this.inputStartTime = inputStartTime;
+    this.statCutMetrics = statCutMetrics;
     this.switchFadeEffect = switchFadeEffect;
     this.toolbarCut = toolbarCut;
   }
@@ -106,6 +120,12 @@ public final class ActivityCutAudioBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.btn_browse_local_cut;
+      MaterialButton btnBrowseLocalCut = ViewBindings.findChildViewById(rootView, id);
+      if (btnBrowseLocalCut == null) {
+        break missingId;
+      }
+
       id = R.id.btn_export_cut;
       MaterialButton btnExportCut = ViewBindings.findChildViewById(rootView, id);
       if (btnExportCut == null) {
@@ -121,6 +141,12 @@ public final class ActivityCutAudioBinding implements ViewBinding {
       id = R.id.btn_preview_cut;
       MaterialButton btnPreviewCut = ViewBindings.findChildViewById(rootView, id);
       if (btnPreviewCut == null) {
+        break missingId;
+      }
+
+      id = R.id.btn_reset_trim;
+      MaterialButton btnResetTrim = ViewBindings.findChildViewById(rootView, id);
+      if (btnResetTrim == null) {
         break missingId;
       }
 
@@ -160,6 +186,12 @@ public final class ActivityCutAudioBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.stat_cut_metrics;
+      LinearLayout statCutMetrics = ViewBindings.findChildViewById(rootView, id);
+      if (statCutMetrics == null) {
+        break missingId;
+      }
+
       id = R.id.switch_fade_effect;
       MaterialSwitch switchFadeEffect = ViewBindings.findChildViewById(rootView, id);
       if (switchFadeEffect == null) {
@@ -172,9 +204,10 @@ public final class ActivityCutAudioBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivityCutAudioBinding((NestedScrollView) rootView, btnExportCut, btnPickMp3Cut,
-          btnPreviewCut, cardSelectedFileCut, chipsCutQuality, imgWaveformPreview,
-          inputCutOutputName, inputEndTime, inputStartTime, switchFadeEffect, toolbarCut);
+      return new ActivityCutAudioBinding((NestedScrollView) rootView, btnBrowseLocalCut,
+          btnExportCut, btnPickMp3Cut, btnPreviewCut, btnResetTrim, cardSelectedFileCut,
+          chipsCutQuality, imgWaveformPreview, inputCutOutputName, inputEndTime, inputStartTime,
+          statCutMetrics, switchFadeEffect, toolbarCut);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

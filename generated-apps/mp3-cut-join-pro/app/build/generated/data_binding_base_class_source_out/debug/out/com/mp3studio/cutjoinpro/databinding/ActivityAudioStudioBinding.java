@@ -29,10 +29,16 @@ public final class ActivityAudioStudioBinding implements ViewBinding {
   public final MaterialCardView cardFailedLogsStatus;
 
   @NonNull
+  public final MaterialCardView cardLocalPickerShortcut;
+
+  @NonNull
   public final MaterialCardView cardQuickPickCut;
 
   @NonNull
   public final MaterialCardView cardQuickPickJoin;
+
+  @NonNull
+  public final MaterialCardView cardStorageStatus;
 
   @NonNull
   public final ChipGroup chipsStudioFilter;
@@ -53,15 +59,18 @@ public final class ActivityAudioStudioBinding implements ViewBinding {
   public final MaterialToolbar toolbarStudio;
 
   private ActivityAudioStudioBinding(@NonNull NestedScrollView rootView,
-      @NonNull MaterialCardView cardFailedLogsStatus, @NonNull MaterialCardView cardQuickPickCut,
-      @NonNull MaterialCardView cardQuickPickJoin, @NonNull ChipGroup chipsStudioFilter,
-      @NonNull ExtendedFloatingActionButton fabNewCut, @NonNull TextInputEditText inputSearchStudio,
-      @NonNull RecyclerView listRecentExports, @NonNull LinearLayout statStudioSummary,
-      @NonNull MaterialToolbar toolbarStudio) {
+      @NonNull MaterialCardView cardFailedLogsStatus,
+      @NonNull MaterialCardView cardLocalPickerShortcut, @NonNull MaterialCardView cardQuickPickCut,
+      @NonNull MaterialCardView cardQuickPickJoin, @NonNull MaterialCardView cardStorageStatus,
+      @NonNull ChipGroup chipsStudioFilter, @NonNull ExtendedFloatingActionButton fabNewCut,
+      @NonNull TextInputEditText inputSearchStudio, @NonNull RecyclerView listRecentExports,
+      @NonNull LinearLayout statStudioSummary, @NonNull MaterialToolbar toolbarStudio) {
     this.rootView = rootView;
     this.cardFailedLogsStatus = cardFailedLogsStatus;
+    this.cardLocalPickerShortcut = cardLocalPickerShortcut;
     this.cardQuickPickCut = cardQuickPickCut;
     this.cardQuickPickJoin = cardQuickPickJoin;
+    this.cardStorageStatus = cardStorageStatus;
     this.chipsStudioFilter = chipsStudioFilter;
     this.fabNewCut = fabNewCut;
     this.inputSearchStudio = inputSearchStudio;
@@ -103,6 +112,12 @@ public final class ActivityAudioStudioBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.card_local_picker_shortcut;
+      MaterialCardView cardLocalPickerShortcut = ViewBindings.findChildViewById(rootView, id);
+      if (cardLocalPickerShortcut == null) {
+        break missingId;
+      }
+
       id = R.id.card_quick_pick_cut;
       MaterialCardView cardQuickPickCut = ViewBindings.findChildViewById(rootView, id);
       if (cardQuickPickCut == null) {
@@ -112,6 +127,12 @@ public final class ActivityAudioStudioBinding implements ViewBinding {
       id = R.id.card_quick_pick_join;
       MaterialCardView cardQuickPickJoin = ViewBindings.findChildViewById(rootView, id);
       if (cardQuickPickJoin == null) {
+        break missingId;
+      }
+
+      id = R.id.card_storage_status;
+      MaterialCardView cardStorageStatus = ViewBindings.findChildViewById(rootView, id);
+      if (cardStorageStatus == null) {
         break missingId;
       }
 
@@ -152,8 +173,9 @@ public final class ActivityAudioStudioBinding implements ViewBinding {
       }
 
       return new ActivityAudioStudioBinding((NestedScrollView) rootView, cardFailedLogsStatus,
-          cardQuickPickCut, cardQuickPickJoin, chipsStudioFilter, fabNewCut, inputSearchStudio,
-          listRecentExports, statStudioSummary, toolbarStudio);
+          cardLocalPickerShortcut, cardQuickPickCut, cardQuickPickJoin, cardStorageStatus,
+          chipsStudioFilter, fabNewCut, inputSearchStudio, listRecentExports, statStudioSummary,
+          toolbarStudio);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

@@ -30,6 +30,9 @@ public final class ActivitySavedLibraryBinding implements ViewBinding {
   public final MaterialButton btnPlaySelected;
 
   @NonNull
+  public final MaterialButton btnRescanStorage;
+
+  @NonNull
   public final MaterialButton btnShareSelected;
 
   @NonNull
@@ -46,12 +49,13 @@ public final class ActivitySavedLibraryBinding implements ViewBinding {
 
   private ActivitySavedLibraryBinding(@NonNull NestedScrollView rootView,
       @NonNull MaterialButton btnOpenExportLogs, @NonNull MaterialButton btnPlaySelected,
-      @NonNull MaterialButton btnShareSelected, @NonNull TextInputEditText inputSearchLibrary,
-      @NonNull RecyclerView listSavedMp3s, @NonNull TabLayout tabsLibraryCategories,
-      @NonNull MaterialToolbar toolbarLibrary) {
+      @NonNull MaterialButton btnRescanStorage, @NonNull MaterialButton btnShareSelected,
+      @NonNull TextInputEditText inputSearchLibrary, @NonNull RecyclerView listSavedMp3s,
+      @NonNull TabLayout tabsLibraryCategories, @NonNull MaterialToolbar toolbarLibrary) {
     this.rootView = rootView;
     this.btnOpenExportLogs = btnOpenExportLogs;
     this.btnPlaySelected = btnPlaySelected;
+    this.btnRescanStorage = btnRescanStorage;
     this.btnShareSelected = btnShareSelected;
     this.inputSearchLibrary = inputSearchLibrary;
     this.listSavedMp3s = listSavedMp3s;
@@ -98,6 +102,12 @@ public final class ActivitySavedLibraryBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.btn_rescan_storage;
+      MaterialButton btnRescanStorage = ViewBindings.findChildViewById(rootView, id);
+      if (btnRescanStorage == null) {
+        break missingId;
+      }
+
       id = R.id.btn_share_selected;
       MaterialButton btnShareSelected = ViewBindings.findChildViewById(rootView, id);
       if (btnShareSelected == null) {
@@ -129,7 +139,7 @@ public final class ActivitySavedLibraryBinding implements ViewBinding {
       }
 
       return new ActivitySavedLibraryBinding((NestedScrollView) rootView, btnOpenExportLogs,
-          btnPlaySelected, btnShareSelected, inputSearchLibrary, listSavedMp3s,
+          btnPlaySelected, btnRescanStorage, btnShareSelected, inputSearchLibrary, listSavedMp3s,
           tabsLibraryCategories, toolbarLibrary);
     }
     String missingId = rootView.getResources().getResourceName(id);

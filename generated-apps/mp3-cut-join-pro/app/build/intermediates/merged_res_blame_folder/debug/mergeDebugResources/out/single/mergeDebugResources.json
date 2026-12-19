@@ -1,5 +1,9 @@
 [
     {
+        "merged": "com.mp3studio.cutjoinpro.app-debug-44:/layout_activity_local_file_picker.xml.flat",
+        "source": "com.mp3studio.cutjoinpro.app-main-46:/layout/activity_local_file_picker.xml"
+    },
+    {
         "merged": "com.mp3studio.cutjoinpro.app-debug-44:/layout_activity_saved_library.xml.flat",
         "source": "com.mp3studio.cutjoinpro.app-main-46:/layout/activity_saved_library.xml"
     },

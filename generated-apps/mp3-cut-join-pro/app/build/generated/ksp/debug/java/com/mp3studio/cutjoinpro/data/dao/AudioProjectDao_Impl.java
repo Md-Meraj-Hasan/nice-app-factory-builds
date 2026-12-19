@@ -7,18 +7,15 @@ import androidx.room.EntityDeletionOrUpdateAdapter;
 import androidx.room.EntityInsertionAdapter;
 import androidx.room.RoomDatabase;
 import androidx.room.RoomSQLiteQuery;
-import androidx.room.util.CursorUtil;
 import androidx.room.util.DBUtil;
 import androidx.sqlite.db.SupportSQLiteStatement;
 import com.mp3studio.cutjoinpro.data.entity.AudioProject;
 import java.lang.Class;
 import java.lang.Exception;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
 import java.lang.SuppressWarnings;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.Callable;
@@ -48,7 +45,7 @@ public final class AudioProjectDao_Impl implements AudioProjectDao {
       @Override
       protected void bind(@NonNull final SupportSQLiteStatement statement,
           @NonNull final AudioProject entity) {
-        statement.bindLong(1, entity.getId());
+        statement.bindString(1, entity.getId());
         statement.bindString(2, entity.getTitle());
         statement.bindString(3, entity.getContentUri());
         statement.bindString(4, entity.getExternalPath());
@@ -73,7 +70,7 @@ public final class AudioProjectDao_Impl implements AudioProjectDao {
       @Override
       protected void bind(@NonNull final SupportSQLiteStatement statement,
           @NonNull final AudioProject entity) {
-        statement.bindLong(1, entity.getId());
+        statement.bindString(1, entity.getId());
       }
     };
   }
@@ -124,43 +121,6 @@ public final class AudioProjectDao_Impl implements AudioProjectDao {
       public List<AudioProject> call() throws Exception {
         final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
         try {
-          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
-          final int _cursorIndexOfTitle = CursorUtil.getColumnIndexOrThrow(_cursor, "title");
-          final int _cursorIndexOfContentUri = CursorUtil.getColumnIndexOrThrow(_cursor, "contentUri");
-          final int _cursorIndexOfExternalPath = CursorUtil.getColumnIndexOrThrow(_cursor, "externalPath");
-          final int _cursorIndexOfOperationType = CursorUtil.getColumnIndexOrThrow(_cursor, "operationType");
-          final int _cursorIndexOfDurationMs = CursorUtil.getColumnIndexOrThrow(_cursor, "durationMs");
-          final int _cursorIndexOfFileSizeBytes = CursorUtil.getColumnIndexOrThrow(_cursor, "fileSizeBytes");
-          final int _cursorIndexOfBitrateKbps = CursorUtil.getColumnIndexOrThrow(_cursor, "bitrateKbps");
-          final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
-          final List<AudioProject> _result = new ArrayList<AudioProject>(_cursor.getCount());
-          while (_cursor.moveToNext()) {
-            final AudioProject _item;
-            final long _tmpId;
-            _tmpId = _cursor.getLong(_cursorIndexOfId);
-            final String _tmpTitle;
-            _tmpTitle = _cursor.getString(_cursorIndexOfTitle);
-            final String _tmpContentUri;
-            _tmpContentUri = _cursor.getString(_cursorIndexOfContentUri);
-            final String _tmpExternalPath;
-            _tmpExternalPath = _cursor.getString(_cursorIndexOfExternalPath);
-            final String _tmpOperationType;
-            _tmpOperationType = _cursor.getString(_cursorIndexOfOperationType);
-            final long _tmpDurationMs;
-            _tmpDurationMs = _cursor.getLong(_cursorIndexOfDurationMs);
-            final long _tmpFileSizeBytes;
-            _tmpFileSizeBytes = _cursor.getLong(_cursorIndexOfFileSizeBytes);
-            final Integer _tmpBitrateKbps;
-            if (_cursor.isNull(_cursorIndexOfBitrateKbps)) {
-              _tmpBitrateKbps = null;
-            } else {
-              _tmpBitrateKbps = _cursor.getInt(_cursorIndexOfBitrateKbps);
-            }
-            final long _tmpCreatedAt;
-            _tmpCreatedAt = _cursor.getLong(_cursorIndexOfCreatedAt);
-            _item = new AudioProject(_tmpId,_tmpTitle,_tmpContentUri,_tmpExternalPath,_tmpOperationType,_tmpDurationMs,_tmpFileSizeBytes,_tmpBitrateKbps,_tmpCreatedAt);
-            _result.add(_item);
-          }
           return _result;
         } finally {
           _cursor.close();

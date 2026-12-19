@@ -15,6 +15,7 @@ import androidx.viewbinding.ViewBindings;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.textfield.TextInputEditText;
 import com.mp3studio.cutjoinpro.R;
 import java.lang.NullPointerException;
@@ -27,6 +28,12 @@ public final class ActivityJoinAudioBinding implements ViewBinding {
 
   @NonNull
   public final MaterialButton btnAddFilesJoin;
+
+  @NonNull
+  public final MaterialButton btnBrowseLocalJoin;
+
+  @NonNull
+  public final MaterialButton btnClearJoinQueue;
 
   @NonNull
   public final MaterialButton btnExportJoin;
@@ -44,23 +51,31 @@ public final class ActivityJoinAudioBinding implements ViewBinding {
   public final LinearLayout statJoinQueue;
 
   @NonNull
+  public final MaterialSwitch switchStripId3Vbr;
+
+  @NonNull
   public final TextView textStreamHint;
 
   @NonNull
   public final MaterialToolbar toolbarJoin;
 
   private ActivityJoinAudioBinding(@NonNull NestedScrollView rootView,
-      @NonNull MaterialButton btnAddFilesJoin, @NonNull MaterialButton btnExportJoin,
+      @NonNull MaterialButton btnAddFilesJoin, @NonNull MaterialButton btnBrowseLocalJoin,
+      @NonNull MaterialButton btnClearJoinQueue, @NonNull MaterialButton btnExportJoin,
       @NonNull ChipGroup chipsJoinMode, @NonNull TextInputEditText inputJoinOutputName,
       @NonNull RecyclerView listJoinQueue, @NonNull LinearLayout statJoinQueue,
-      @NonNull TextView textStreamHint, @NonNull MaterialToolbar toolbarJoin) {
+      @NonNull MaterialSwitch switchStripId3Vbr, @NonNull TextView textStreamHint,
+      @NonNull MaterialToolbar toolbarJoin) {
     this.rootView = rootView;
     this.btnAddFilesJoin = btnAddFilesJoin;
+    this.btnBrowseLocalJoin = btnBrowseLocalJoin;
+    this.btnClearJoinQueue = btnClearJoinQueue;
     this.btnExportJoin = btnExportJoin;
     this.chipsJoinMode = chipsJoinMode;
     this.inputJoinOutputName = inputJoinOutputName;
     this.listJoinQueue = listJoinQueue;
     this.statJoinQueue = statJoinQueue;
+    this.switchStripId3Vbr = switchStripId3Vbr;
     this.textStreamHint = textStreamHint;
     this.toolbarJoin = toolbarJoin;
   }
@@ -98,6 +113,18 @@ public final class ActivityJoinAudioBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.btn_browse_local_join;
+      MaterialButton btnBrowseLocalJoin = ViewBindings.findChildViewById(rootView, id);
+      if (btnBrowseLocalJoin == null) {
+        break missingId;
+      }
+
+      id = R.id.btn_clear_join_queue;
+      MaterialButton btnClearJoinQueue = ViewBindings.findChildViewById(rootView, id);
+      if (btnClearJoinQueue == null) {
+        break missingId;
+      }
+
       id = R.id.btn_export_join;
       MaterialButton btnExportJoin = ViewBindings.findChildViewById(rootView, id);
       if (btnExportJoin == null) {
@@ -128,6 +155,12 @@ public final class ActivityJoinAudioBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.switch_strip_id3_vbr;
+      MaterialSwitch switchStripId3Vbr = ViewBindings.findChildViewById(rootView, id);
+      if (switchStripId3Vbr == null) {
+        break missingId;
+      }
+
       id = R.id.text_stream_hint;
       TextView textStreamHint = ViewBindings.findChildViewById(rootView, id);
       if (textStreamHint == null) {
@@ -141,8 +174,8 @@ public final class ActivityJoinAudioBinding implements ViewBinding {
       }
 
       return new ActivityJoinAudioBinding((NestedScrollView) rootView, btnAddFilesJoin,
-          btnExportJoin, chipsJoinMode, inputJoinOutputName, listJoinQueue, statJoinQueue,
-          textStreamHint, toolbarJoin);
+          btnBrowseLocalJoin, btnClearJoinQueue, btnExportJoin, chipsJoinMode, inputJoinOutputName,
+          listJoinQueue, statJoinQueue, switchStripId3Vbr, textStreamHint, toolbarJoin);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

@@ -20,6 +20,10 @@
         "source": "com.mp3studio.cutjoinpro.app-main-46:/layout/item_record.xml"
     },
     {
+        "merged": "com.mp3studio.cutjoinpro.app-mergeDebugResources-43:/layout/activity_local_file_picker.xml",
+        "source": "com.mp3studio.cutjoinpro.app-main-46:/layout/activity_local_file_picker.xml"
+    },
+    {
         "merged": "com.mp3studio.cutjoinpro.app-mergeDebugResources-43:/layout/activity_settings.xml",
         "source": "com.mp3studio.cutjoinpro.app-main-46:/layout/activity_settings.xml"
     },

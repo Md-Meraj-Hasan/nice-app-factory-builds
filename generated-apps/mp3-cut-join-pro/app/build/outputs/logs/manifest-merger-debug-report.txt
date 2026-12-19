@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:2:1-38:12
-INJECTED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:2:1-38:12
-INJECTED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:2:1-38:12
-INJECTED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:2:1-38:12
+ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:2:1-39:12
+INJECTED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:2:1-39:12
+INJECTED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:2:1-39:12
+INJECTED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:2:1-39:12
 MERGED from [androidx.databinding:viewbinding:8.5.2] /home/runner/.gradle/caches/transforms-4/2965a40297a80c65b8f1938be2bd4fa9/transformed/viewbinding-8.5.2/AndroidManifest.xml:2:1-7:12
 MERGED from [com.google.android.material:material:1.12.0] /home/runner/.gradle/caches/transforms-4/df819776c76255affca30c425ea8b7ee/transformed/material-1.12.0/AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] /home/runner/.gradle/caches/transforms-4/fc30ff15c04e6ca5988bb364ec849fe3/transformed/constraintlayout-2.1.4/AndroidManifest.xml:2:1-11:12
@@ -95,8 +95,8 @@ ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/gen
 	android:name
 		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:8:22-74
 application
-ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:10:5-37:19
-INJECTED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:10:5-37:19
+ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:10:5-38:19
+INJECTED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:10:5-38:19
 MERGED from [com.google.android.material:material:1.12.0] /home/runner/.gradle/caches/transforms-4/df819776c76255affca30c425ea8b7ee/transformed/material-1.12.0/AndroidManifest.xml:22:5-20
 MERGED from [com.google.android.material:material:1.12.0] /home/runner/.gradle/caches/transforms-4/df819776c76255affca30c425ea8b7ee/transformed/material-1.12.0/AndroidManifest.xml:22:5-20
 MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] /home/runner/.gradle/caches/transforms-4/fc30ff15c04e6ca5988bb364ec849fe3/transformed/constraintlayout-2.1.4/AndroidManifest.xml:9:5-20
@@ -143,50 +143,56 @@ category#android.intent.category.LAUNCHER
 ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:21:17-77
 	android:name
 		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:21:27-74
+activity#com.mp3studio.cutjoinpro.LocalFilePickerActivity
+ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:24:9-86
+	android:exported
+		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:24:59-83
+	android:name
+		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:24:19-58
 activity#com.mp3studio.cutjoinpro.CutAudioActivity
-ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:24:9-79
+ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:25:9-79
 	android:exported
-		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:24:52-76
+		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:25:52-76
 	android:name
-		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:24:19-51
+		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:25:19-51
 activity#com.mp3studio.cutjoinpro.JoinAudioActivity
-ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:25:9-80
+ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:26:9-80
 	android:exported
-		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:25:53-77
+		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:26:53-77
 	android:name
-		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:25:19-52
+		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:26:19-52
 activity#com.mp3studio.cutjoinpro.SavedLibraryActivity
-ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:26:9-83
+ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:27:9-83
 	android:exported
-		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:26:56-80
+		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:27:56-80
 	android:name
-		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:26:19-55
+		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:27:19-55
 activity#com.mp3studio.cutjoinpro.ExportLogsActivity
-ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:27:9-81
+ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:28:9-81
 	android:exported
-		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:27:54-78
+		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:28:54-78
 	android:name
-		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:27:19-53
+		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:28:19-53
 activity#com.mp3studio.cutjoinpro.SettingsActivity
-ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:28:9-79
+ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:29:9-79
 	android:exported
-		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:28:52-76
+		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:29:52-76
 	android:name
-		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:28:19-51
+		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:29:19-51
 service#com.mp3studio.cutjoinpro.service.PlaybackService
-ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:29:9-36:19
+ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:30:9-37:19
 	android:exported
-		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:32:13-36
+		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:33:13-36
 	android:foregroundServiceType
-		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:31:13-58
+		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:32:13-58
 	android:name
-		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:30:13-52
+		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:31:13-52
 intent-filter#action:name:androidx.media3.session.MediaSessionService
-ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:33:13-35:29
+ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:34:13-36:29
 action#androidx.media3.session.MediaSessionService
-ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:34:17-86
+ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:35:17-86
 	android:name
-		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:34:25-83
+		ADDED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml:35:25-83
 uses-sdk
 INJECTED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from /home/runner/work/nice-app-factory-builds/nice-app-factory-builds/generated-apps/mp3-cut-join-pro/app/src/main/AndroidManifest.xml

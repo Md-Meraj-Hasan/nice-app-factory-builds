@@ -12,6 +12,7 @@ import androidx.viewbinding.ViewBindings;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import com.mp3studio.cutjoinpro.R;
 import java.lang.NullPointerException;
@@ -23,7 +24,13 @@ public final class ActivitySettingsBinding implements ViewBinding {
   private final NestedScrollView rootView;
 
   @NonNull
+  public final MaterialButton btnOpenLocalPickerSettings;
+
+  @NonNull
   public final MaterialButton btnShareApp;
+
+  @NonNull
+  public final MaterialButton btnVerifyStorageWrite;
 
   @NonNull
   public final MaterialCardView cardAboutApp;
@@ -38,27 +45,48 @@ public final class ActivitySettingsBinding implements ViewBinding {
   public final MaterialCardView cardStoragePath;
 
   @NonNull
+  public final MaterialCardView cardStoragePermissions;
+
+  @NonNull
+  public final ChipGroup chipsOutputFolder;
+
+  @NonNull
+  public final MaterialSwitch switchAutoCleanupTemp;
+
+  @NonNull
   public final MaterialSwitch switchDarkTheme;
 
   @NonNull
   public final MaterialSwitch switchExportAlerts;
 
   @NonNull
+  public final MaterialSwitch switchSafPersist;
+
+  @NonNull
   public final MaterialToolbar toolbarSettings;
 
   private ActivitySettingsBinding(@NonNull NestedScrollView rootView,
-      @NonNull MaterialButton btnShareApp, @NonNull MaterialCardView cardAboutApp,
+      @NonNull MaterialButton btnOpenLocalPickerSettings, @NonNull MaterialButton btnShareApp,
+      @NonNull MaterialButton btnVerifyStorageWrite, @NonNull MaterialCardView cardAboutApp,
       @NonNull MaterialCardView cardBufferEngine, @NonNull MaterialCardView cardOpenLogsSettings,
-      @NonNull MaterialCardView cardStoragePath, @NonNull MaterialSwitch switchDarkTheme,
-      @NonNull MaterialSwitch switchExportAlerts, @NonNull MaterialToolbar toolbarSettings) {
+      @NonNull MaterialCardView cardStoragePath, @NonNull MaterialCardView cardStoragePermissions,
+      @NonNull ChipGroup chipsOutputFolder, @NonNull MaterialSwitch switchAutoCleanupTemp,
+      @NonNull MaterialSwitch switchDarkTheme, @NonNull MaterialSwitch switchExportAlerts,
+      @NonNull MaterialSwitch switchSafPersist, @NonNull MaterialToolbar toolbarSettings) {
     this.rootView = rootView;
+    this.btnOpenLocalPickerSettings = btnOpenLocalPickerSettings;
     this.btnShareApp = btnShareApp;
+    this.btnVerifyStorageWrite = btnVerifyStorageWrite;
     this.cardAboutApp = cardAboutApp;
     this.cardBufferEngine = cardBufferEngine;
     this.cardOpenLogsSettings = cardOpenLogsSettings;
     this.cardStoragePath = cardStoragePath;
+    this.cardStoragePermissions = cardStoragePermissions;
+    this.chipsOutputFolder = chipsOutputFolder;
+    this.switchAutoCleanupTemp = switchAutoCleanupTemp;
     this.switchDarkTheme = switchDarkTheme;
     this.switchExportAlerts = switchExportAlerts;
+    this.switchSafPersist = switchSafPersist;
     this.toolbarSettings = toolbarSettings;
   }
 
@@ -89,9 +117,21 @@ public final class ActivitySettingsBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.btn_open_local_picker_settings;
+      MaterialButton btnOpenLocalPickerSettings = ViewBindings.findChildViewById(rootView, id);
+      if (btnOpenLocalPickerSettings == null) {
+        break missingId;
+      }
+
       id = R.id.btn_share_app;
       MaterialButton btnShareApp = ViewBindings.findChildViewById(rootView, id);
       if (btnShareApp == null) {
+        break missingId;
+      }
+
+      id = R.id.btn_verify_storage_write;
+      MaterialButton btnVerifyStorageWrite = ViewBindings.findChildViewById(rootView, id);
+      if (btnVerifyStorageWrite == null) {
         break missingId;
       }
 
@@ -119,6 +159,24 @@ public final class ActivitySettingsBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.card_storage_permissions;
+      MaterialCardView cardStoragePermissions = ViewBindings.findChildViewById(rootView, id);
+      if (cardStoragePermissions == null) {
+        break missingId;
+      }
+
+      id = R.id.chips_output_folder;
+      ChipGroup chipsOutputFolder = ViewBindings.findChildViewById(rootView, id);
+      if (chipsOutputFolder == null) {
+        break missingId;
+      }
+
+      id = R.id.switch_auto_cleanup_temp;
+      MaterialSwitch switchAutoCleanupTemp = ViewBindings.findChildViewById(rootView, id);
+      if (switchAutoCleanupTemp == null) {
+        break missingId;
+      }
+
       id = R.id.switch_dark_theme;
       MaterialSwitch switchDarkTheme = ViewBindings.findChildViewById(rootView, id);
       if (switchDarkTheme == null) {
@@ -131,15 +189,22 @@ public final class ActivitySettingsBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.switch_saf_persist;
+      MaterialSwitch switchSafPersist = ViewBindings.findChildViewById(rootView, id);
+      if (switchSafPersist == null) {
+        break missingId;
+      }
+
       id = R.id.toolbar_settings;
       MaterialToolbar toolbarSettings = ViewBindings.findChildViewById(rootView, id);
       if (toolbarSettings == null) {
         break missingId;
       }
 
-      return new ActivitySettingsBinding((NestedScrollView) rootView, btnShareApp, cardAboutApp,
-          cardBufferEngine, cardOpenLogsSettings, cardStoragePath, switchDarkTheme,
-          switchExportAlerts, toolbarSettings);
+      return new ActivitySettingsBinding((NestedScrollView) rootView, btnOpenLocalPickerSettings,
+          btnShareApp, btnVerifyStorageWrite, cardAboutApp, cardBufferEngine, cardOpenLogsSettings,
+          cardStoragePath, cardStoragePermissions, chipsOutputFolder, switchAutoCleanupTemp,
+          switchDarkTheme, switchExportAlerts, switchSafPersist, toolbarSettings);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));
