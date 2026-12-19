@@ -52,13 +52,13 @@ public final class AppDatabase_Impl extends AppDatabase {
     final SupportSQLiteOpenHelper.Callback _openCallback = new RoomOpenHelper(config, new RoomOpenHelper.Delegate(1) {
       @Override
       public void createAllTables(@NonNull final SupportSQLiteDatabase db) {
-        db.execSQL("CREATE TABLE IF NOT EXISTS `audio_projects` (`id` TEXT PRIMARY KEY AUTOINCREMENT NOT NULL, `title` TEXT NOT NULL, `contentUri` TEXT NOT NULL, `externalPath` TEXT NOT NULL, `operationType` TEXT NOT NULL, `durationMs` INTEGER NOT NULL, `fileSizeBytes` INTEGER NOT NULL, `bitrateKbps` INTEGER, `createdAt` INTEGER NOT NULL)");
-        db.execSQL("CREATE TABLE IF NOT EXISTS `join_queue_items` (`id` TEXT PRIMARY KEY AUTOINCREMENT NOT NULL, `projectId` TEXT, `sourceUri` TEXT NOT NULL, `displayName` TEXT NOT NULL, `durationMs` INTEGER NOT NULL, `fileSizeBytes` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL)");
-        db.execSQL("CREATE TABLE IF NOT EXISTS `export_history` (`id` TEXT PRIMARY KEY AUTOINCREMENT NOT NULL, `outputFileName` TEXT NOT NULL, `externalUri` TEXT, `mode` TEXT NOT NULL, `status` TEXT NOT NULL, `errorCode` TEXT, `errorMessage` TEXT, `diagnosticLog` TEXT, `sourceInfo` TEXT, `retryCount` INTEGER NOT NULL, `durationMs` INTEGER, `completedAt` INTEGER NOT NULL)");
-        db.execSQL("CREATE TABLE IF NOT EXISTS `local_audio_sources` (`id` TEXT PRIMARY KEY AUTOINCREMENT NOT NULL, `uriString` TEXT NOT NULL, `displayName` TEXT NOT NULL, `folderName` TEXT NOT NULL, `durationMs` INTEGER NOT NULL, `fileSizeBytes` INTEGER NOT NULL, `bitrateKbps` INTEGER, `sampleRateHz` INTEGER, `mimeType` TEXT NOT NULL, `dateModified` INTEGER NOT NULL, `hasPersistableRead` INTEGER NOT NULL)");
-        db.execSQL("CREATE TABLE IF NOT EXISTS `storage_preferences` (`id` TEXT PRIMARY KEY AUTOINCREMENT NOT NULL, `outputRelativePath` TEXT NOT NULL, `bufferSizeBytes` INTEGER NOT NULL, `persistSafPermissions` INTEGER NOT NULL, `autoRenameDuplicates` INTEGER NOT NULL, `autoCleanTempCache` INTEGER NOT NULL, `lastScanTimestamp` INTEGER NOT NULL)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS `audio_projects` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `title` TEXT NOT NULL, `contentUri` TEXT NOT NULL, `externalPath` TEXT NOT NULL, `operationType` TEXT NOT NULL, `durationMs` INTEGER NOT NULL, `fileSizeBytes` INTEGER NOT NULL, `bitrateKbps` INTEGER, `createdAt` INTEGER NOT NULL)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS `join_queue_items` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `projectId` TEXT, `sourceUri` TEXT NOT NULL, `displayName` TEXT NOT NULL, `durationMs` INTEGER NOT NULL, `fileSizeBytes` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS `export_history` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `outputFileName` TEXT NOT NULL, `externalUri` TEXT, `mode` TEXT NOT NULL, `status` TEXT NOT NULL, `errorCode` TEXT, `errorMessage` TEXT, `diagnosticLog` TEXT, `sourceInfo` TEXT, `retryCount` INTEGER NOT NULL, `durationMs` INTEGER, `completedAt` INTEGER NOT NULL)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS `local_audio_sources` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `uriString` TEXT NOT NULL, `displayName` TEXT NOT NULL, `folderName` TEXT NOT NULL, `durationMs` INTEGER NOT NULL, `fileSizeBytes` INTEGER NOT NULL, `bitrateKbps` INTEGER, `sampleRateHz` INTEGER, `mimeType` TEXT NOT NULL, `dateModified` INTEGER NOT NULL, `hasPersistableRead` INTEGER NOT NULL)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS `storage_preferences` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `outputRelativePath` TEXT NOT NULL, `bufferSizeBytes` INTEGER NOT NULL, `persistSafPermissions` INTEGER NOT NULL, `autoRenameDuplicates` INTEGER NOT NULL, `autoCleanTempCache` INTEGER NOT NULL, `lastScanTimestamp` INTEGER NOT NULL)");
         db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)");
-        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '340727f1c3c1b1ee9964514ce37fb3a7')");
+        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '1ca8a061845291799f26399a6c600a24')");
       }
 
       @Override
@@ -112,7 +112,7 @@ public final class AppDatabase_Impl extends AppDatabase {
       public RoomOpenHelper.ValidationResult onValidateSchema(
           @NonNull final SupportSQLiteDatabase db) {
         final HashMap<String, TableInfo.Column> _columnsAudioProjects = new HashMap<String, TableInfo.Column>(9);
-        _columnsAudioProjects.put("id", new TableInfo.Column("id", "TEXT", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsAudioProjects.put("id", new TableInfo.Column("id", "INTEGER", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsAudioProjects.put("title", new TableInfo.Column("title", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsAudioProjects.put("contentUri", new TableInfo.Column("contentUri", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsAudioProjects.put("externalPath", new TableInfo.Column("externalPath", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
@@ -131,7 +131,7 @@ public final class AppDatabase_Impl extends AppDatabase {
                   + " Found:\n" + _existingAudioProjects);
         }
         final HashMap<String, TableInfo.Column> _columnsJoinQueueItems = new HashMap<String, TableInfo.Column>(7);
-        _columnsJoinQueueItems.put("id", new TableInfo.Column("id", "TEXT", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsJoinQueueItems.put("id", new TableInfo.Column("id", "INTEGER", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsJoinQueueItems.put("projectId", new TableInfo.Column("projectId", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsJoinQueueItems.put("sourceUri", new TableInfo.Column("sourceUri", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsJoinQueueItems.put("displayName", new TableInfo.Column("displayName", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
@@ -148,7 +148,7 @@ public final class AppDatabase_Impl extends AppDatabase {
                   + " Found:\n" + _existingJoinQueueItems);
         }
         final HashMap<String, TableInfo.Column> _columnsExportHistory = new HashMap<String, TableInfo.Column>(12);
-        _columnsExportHistory.put("id", new TableInfo.Column("id", "TEXT", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsExportHistory.put("id", new TableInfo.Column("id", "INTEGER", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsExportHistory.put("outputFileName", new TableInfo.Column("outputFileName", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsExportHistory.put("externalUri", new TableInfo.Column("externalUri", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsExportHistory.put("mode", new TableInfo.Column("mode", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
@@ -170,7 +170,7 @@ public final class AppDatabase_Impl extends AppDatabase {
                   + " Found:\n" + _existingExportHistory);
         }
         final HashMap<String, TableInfo.Column> _columnsLocalAudioSources = new HashMap<String, TableInfo.Column>(11);
-        _columnsLocalAudioSources.put("id", new TableInfo.Column("id", "TEXT", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsLocalAudioSources.put("id", new TableInfo.Column("id", "INTEGER", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsLocalAudioSources.put("uriString", new TableInfo.Column("uriString", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsLocalAudioSources.put("displayName", new TableInfo.Column("displayName", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsLocalAudioSources.put("folderName", new TableInfo.Column("folderName", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
@@ -191,7 +191,7 @@ public final class AppDatabase_Impl extends AppDatabase {
                   + " Found:\n" + _existingLocalAudioSources);
         }
         final HashMap<String, TableInfo.Column> _columnsStoragePreferences = new HashMap<String, TableInfo.Column>(7);
-        _columnsStoragePreferences.put("id", new TableInfo.Column("id", "TEXT", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsStoragePreferences.put("id", new TableInfo.Column("id", "INTEGER", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsStoragePreferences.put("outputRelativePath", new TableInfo.Column("outputRelativePath", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsStoragePreferences.put("bufferSizeBytes", new TableInfo.Column("bufferSizeBytes", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsStoragePreferences.put("persistSafPermissions", new TableInfo.Column("persistSafPermissions", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
@@ -209,7 +209,7 @@ public final class AppDatabase_Impl extends AppDatabase {
         }
         return new RoomOpenHelper.ValidationResult(true, null);
       }
-    }, "340727f1c3c1b1ee9964514ce37fb3a7", "444ed9e6edd7b49e665bccef11cf277c");
+    }, "1ca8a061845291799f26399a6c600a24", "ed2cb57ee57ad2e7ec5c273611f9e2b4");
     final SupportSQLiteOpenHelper.Configuration _sqliteConfig = SupportSQLiteOpenHelper.Configuration.builder(config.context).name(config.name).callback(_openCallback).build();
     final SupportSQLiteOpenHelper _helper = config.sqliteOpenHelperFactory.create(_sqliteConfig);
     return _helper;

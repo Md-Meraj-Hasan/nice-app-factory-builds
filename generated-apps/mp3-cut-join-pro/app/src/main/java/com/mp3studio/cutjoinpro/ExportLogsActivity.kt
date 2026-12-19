@@ -27,8 +27,8 @@ class ExportLogsActivity : AppCompatActivity() {
                 Snackbar.make(binding.root, "Selected: ${item.title}", Snackbar.LENGTH_SHORT).show()
             }
         )
-        binding.list_export_logs.layoutManager = LinearLayoutManager(this)
-        binding.list_export_logs.adapter = adapter
+        binding.listExportLogs.layoutManager = LinearLayoutManager(this)
+        binding.listExportLogs.adapter = adapter
         adapter.submitList(listOf(
             UiRecord(1L, "Podcast_Ep12_Trim.mp3 (42 MB)", "Saved locally · Ready"),
             UiRecord(2L, "Bhajan_Mix_Joined.mp3 (118 MB)", "Saved locally · Ready"),
@@ -38,19 +38,19 @@ class ExportLogsActivity : AppCompatActivity() {
             UiRecord(6L, "Interview_Final_Edit.mp3 (63 MB)", "Saved locally · Ready")
         ))
 
-        binding.input_search_logs.doOnTextChanged { text, _, _, _ ->
+        binding.inputSearchLogs.doOnTextChanged { text, _, _, _ ->
             adapter.filter(text?.toString().orEmpty())
         }
 
-        binding.card_logger_health.setOnClickListener {
+        binding.cardLoggerHealth.setOnClickListener {
             Snackbar.make(binding.root, "Safe Logger v2: Nullable URI + NonCancellable Writes + Auto Rollback Active", Snackbar.LENGTH_SHORT).show()
         }
 
-        binding.btn_retry_failed_export.setOnClickListener {
+        binding.btnRetryFailedExport.setOnClickListener {
             startActivity(Intent(this, CutAudioActivity::class.java))
         }
 
-        binding.btn_share_diagnostic_log.setOnClickListener {
+        binding.btnShareDiagnosticLog.setOnClickListener {
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
                 putExtra(Intent.EXTRA_TEXT, "MP3 Cut & Join Pro — Fast, smooth standalone Kotlin MP3 Cutter and Joiner engineered for large audio files using chunked 64KB streaming buffers, dual Local Storage File Picker (MediaStore Audio Browser + SAF document picker with persistable URIs), MP3 frame-sync cutting & ID3v2/VBR Xing header repair, Media3 playback preview, atomic Scoped Storage MediaStore saving, WorkManager background exports, and resilient Room diagnostics.")
@@ -58,7 +58,7 @@ class ExportLogsActivity : AppCompatActivity() {
             startActivity(Intent.createChooser(shareIntent, "Share MP3 Cut & Join Pro"))
         }
 
-        binding.btn_clear_failed_logs.setOnClickListener {
+        binding.btnClearFailedLogs.setOnClickListener {
             Snackbar.make(binding.root, "Clear Resolved Failed Logs", Snackbar.LENGTH_SHORT).show()
         }
     }

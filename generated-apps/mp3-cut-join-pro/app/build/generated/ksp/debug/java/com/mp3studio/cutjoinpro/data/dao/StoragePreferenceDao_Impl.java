@@ -7,6 +7,7 @@ import androidx.room.EntityDeletionOrUpdateAdapter;
 import androidx.room.EntityInsertionAdapter;
 import androidx.room.RoomDatabase;
 import androidx.room.RoomSQLiteQuery;
+import androidx.room.util.CursorUtil;
 import androidx.room.util.DBUtil;
 import androidx.sqlite.db.SupportSQLiteStatement;
 import com.mp3studio.cutjoinpro.data.entity.StoragePreference;
@@ -16,6 +17,7 @@ import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
 import java.lang.SuppressWarnings;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.Callable;
@@ -45,7 +47,7 @@ public final class StoragePreferenceDao_Impl implements StoragePreferenceDao {
       @Override
       protected void bind(@NonNull final SupportSQLiteStatement statement,
           @NonNull final StoragePreference entity) {
-        statement.bindString(1, entity.getId());
+        statement.bindLong(1, entity.getId());
         statement.bindString(2, entity.getOutputRelativePath());
         statement.bindLong(3, entity.getBufferSizeBytes());
         final int _tmp = entity.getPersistSafPermissions() ? 1 : 0;
@@ -67,7 +69,7 @@ public final class StoragePreferenceDao_Impl implements StoragePreferenceDao {
       @Override
       protected void bind(@NonNull final SupportSQLiteStatement statement,
           @NonNull final StoragePreference entity) {
-        statement.bindString(1, entity.getId());
+        statement.bindLong(1, entity.getId());
       }
     };
   }
@@ -118,6 +120,39 @@ public final class StoragePreferenceDao_Impl implements StoragePreferenceDao {
       public List<StoragePreference> call() throws Exception {
         final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
         try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfOutputRelativePath = CursorUtil.getColumnIndexOrThrow(_cursor, "outputRelativePath");
+          final int _cursorIndexOfBufferSizeBytes = CursorUtil.getColumnIndexOrThrow(_cursor, "bufferSizeBytes");
+          final int _cursorIndexOfPersistSafPermissions = CursorUtil.getColumnIndexOrThrow(_cursor, "persistSafPermissions");
+          final int _cursorIndexOfAutoRenameDuplicates = CursorUtil.getColumnIndexOrThrow(_cursor, "autoRenameDuplicates");
+          final int _cursorIndexOfAutoCleanTempCache = CursorUtil.getColumnIndexOrThrow(_cursor, "autoCleanTempCache");
+          final int _cursorIndexOfLastScanTimestamp = CursorUtil.getColumnIndexOrThrow(_cursor, "lastScanTimestamp");
+          final List<StoragePreference> _result = new ArrayList<StoragePreference>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final StoragePreference _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpOutputRelativePath;
+            _tmpOutputRelativePath = _cursor.getString(_cursorIndexOfOutputRelativePath);
+            final int _tmpBufferSizeBytes;
+            _tmpBufferSizeBytes = _cursor.getInt(_cursorIndexOfBufferSizeBytes);
+            final boolean _tmpPersistSafPermissions;
+            final int _tmp;
+            _tmp = _cursor.getInt(_cursorIndexOfPersistSafPermissions);
+            _tmpPersistSafPermissions = _tmp != 0;
+            final boolean _tmpAutoRenameDuplicates;
+            final int _tmp_1;
+            _tmp_1 = _cursor.getInt(_cursorIndexOfAutoRenameDuplicates);
+            _tmpAutoRenameDuplicates = _tmp_1 != 0;
+            final boolean _tmpAutoCleanTempCache;
+            final int _tmp_2;
+            _tmp_2 = _cursor.getInt(_cursorIndexOfAutoCleanTempCache);
+            _tmpAutoCleanTempCache = _tmp_2 != 0;
+            final long _tmpLastScanTimestamp;
+            _tmpLastScanTimestamp = _cursor.getLong(_cursorIndexOfLastScanTimestamp);
+            _item = new StoragePreference(_tmpId,_tmpOutputRelativePath,_tmpBufferSizeBytes,_tmpPersistSafPermissions,_tmpAutoRenameDuplicates,_tmpAutoCleanTempCache,_tmpLastScanTimestamp);
+            _result.add(_item);
+          }
           return _result;
         } finally {
           _cursor.close();

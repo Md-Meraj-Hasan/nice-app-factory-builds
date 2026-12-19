@@ -27,8 +27,8 @@ class LocalFilePickerActivity : AppCompatActivity() {
                 Snackbar.make(binding.root, "Selected: ${item.title}", Snackbar.LENGTH_SHORT).show()
             }
         )
-        binding.list_local_mp3_files.layoutManager = LinearLayoutManager(this)
-        binding.list_local_mp3_files.adapter = adapter
+        binding.listLocalMp3Files.layoutManager = LinearLayoutManager(this)
+        binding.listLocalMp3Files.adapter = adapter
         adapter.submitList(listOf(
             UiRecord(1L, "Podcast_Ep12_Trim.mp3 (42 MB)", "Saved locally · Ready"),
             UiRecord(2L, "Bhajan_Mix_Joined.mp3 (118 MB)", "Saved locally · Ready"),
@@ -38,27 +38,27 @@ class LocalFilePickerActivity : AppCompatActivity() {
             UiRecord(6L, "Interview_Final_Edit.mp3 (63 MB)", "Saved locally · Ready")
         ))
 
-        binding.input_search_local_mp3.doOnTextChanged { text, _, _, _ ->
+        binding.inputSearchLocalMp3.doOnTextChanged { text, _, _, _ ->
             adapter.filter(text?.toString().orEmpty())
         }
 
-        binding.card_storage_perm_banner.setOnClickListener {
+        binding.cardStoragePermBanner.setOnClickListener {
             Snackbar.make(binding.root, "Local Audio Access: Tap Grant to allow READ_MEDIA_AUDIO (API 33+) or READ_EXTERNAL_STORAGE (API <=32)", Snackbar.LENGTH_SHORT).show()
         }
 
-        binding.btn_open_saf_multi.setOnClickListener {
+        binding.btnOpenSafMulti.setOnClickListener {
             Snackbar.make(binding.root, "Open System Folder / SAF File Picker (Single or Multi-Select)", Snackbar.LENGTH_SHORT).show()
         }
 
-        binding.btn_rescan_local_audio.setOnClickListener {
+        binding.btnRescanLocalAudio.setOnClickListener {
             Snackbar.make(binding.root, "Refresh & Rescan Local Storage", Snackbar.LENGTH_SHORT).show()
         }
 
-        binding.btn_send_to_cut.setOnClickListener {
+        binding.btnSendToCut.setOnClickListener {
             startActivity(Intent(this, CutAudioActivity::class.java))
         }
 
-        binding.btn_send_to_join.setOnClickListener {
+        binding.btnSendToJoin.setOnClickListener {
             startActivity(Intent(this, JoinAudioActivity::class.java))
         }
     }
