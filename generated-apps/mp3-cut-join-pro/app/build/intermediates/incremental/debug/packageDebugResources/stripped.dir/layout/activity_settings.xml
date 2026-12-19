@@ -61,7 +61,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Storage Permissions: READ_MEDIA_AUDIO (API 33+) / Legacy Write (API &lt;=28) — Tap to Grant"
+                android:text="Permissions: READ_MEDIA_AUDIO (33+) | READ_EXTERNAL (26-32) | WRITE_EXTERNAL (&lt;=28) | POST_NOTIFICATIONS (33+)"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 
@@ -86,7 +86,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:checked="true"
-            android:text="Music/MP3CutPro, Download/MP3CutPro, Audio/MP3CutPro" />
+            android:text="Music/MP3CutPro, Podcasts/MP3CutPro, Download/MP3CutPro" />
     </com.google.android.material.chip.ChipGroup>
 
     <com.google.android.material.card.MaterialCardView
@@ -110,7 +110,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="External Storage Output: Internal/Music/MP3CutPro (MediaStore IS_PENDING Safe)"
+                android:text="Output Path: Music/MP3CutPro (MediaStore.Audio.Media IS_PENDING Safe)"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 
@@ -139,7 +139,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:minHeight="@dimen/touch_target"
-        android:text="Auto-Clean Partial Temp Files &amp; Cache After Export"
+        android:text="Auto-Clean Partial Temp Files &amp; Stuck IS_PENDING Drafts"
         android:textAppearance="?attr/textAppearanceBodyLarge" />
 
     <com.google.android.material.button.MaterialButton
@@ -149,6 +149,15 @@
         android:layout_marginTop="12dp"
         android:minHeight="@dimen/touch_target"
         android:text="Test &amp; Verify Storage Write Access"
+        app:cornerRadius="@dimen/control_radius" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_cleanup_pending_temp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Clean Temp Cache &amp; Stuck Pending Exports Now"
         app:cornerRadius="@dimen/control_radius" />
 
     <com.google.android.material.button.MaterialButton
@@ -181,7 +190,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Large File Engine: Active — 64KB Chunk Streaming (Low RAM Mode)"
+                android:text="Engine: 64KB Streaming MP3 Copy + Native MediaCodec AAC/M4A Fallback"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 
@@ -216,7 +225,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Diagnostic Logs: View Failed Exports, Error Codes &amp; Retry Queue"
+                android:text="Diagnostic Logs: View 3 Failed Exports, Error Codes &amp; Smart Retry"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 
@@ -260,7 +269,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="About: MP3 Cut &amp; Join Pro v1.1.0 | Kotlin + Media3 + Room (Scoped Storage &amp; Local Picker)"
+                android:text="About: MP3 Cut &amp; Join Pro v1.2.0 (APK Bug-Fix Build) | Kotlin + Media3 + Room v2"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 

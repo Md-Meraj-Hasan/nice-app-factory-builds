@@ -139,7 +139,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Est Size"
+                    android:text="Est"
                     android:textAppearance="?attr/textAppearanceBodySmall"
                     android:textColor="?attr/colorOnSurfaceVariant" />
             </LinearLayout>
@@ -163,7 +163,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Stream Copy"
+                    android:text="MP3 Copy"
                     android:textAppearance="?attr/textAppearanceTitleMedium"
                     android:textStyle="bold" />
 
@@ -171,7 +171,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Mode"
+                    android:text="Out"
                     android:textAppearance="?attr/textAppearanceBodySmall"
                     android:textColor="?attr/colorOnSurfaceVariant" />
             </LinearLayout>
@@ -197,7 +197,7 @@
         app:boxCornerRadiusTopEnd="@dimen/control_radius"
         app:boxCornerRadiusBottomStart="@dimen/control_radius"
         app:boxCornerRadiusBottomEnd="@dimen/control_radius"
-        android:hint="00:15 (must be less than End Time)">
+        android:hint="00:00:15 (must be &gt;= 0 and &lt; End Time)">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/input_start_time"
@@ -215,7 +215,7 @@
         app:boxCornerRadiusTopEnd="@dimen/control_radius"
         app:boxCornerRadiusBottomStart="@dimen/control_radius"
         app:boxCornerRadiusBottomEnd="@dimen/control_radius"
-        android:hint="03:45 (max track duration)">
+        android:hint="01:12:45 (min 1s clip, max track length)">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/input_end_time"
@@ -235,7 +235,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:checked="true"
-            android:text="Stream Copy (Fastest), 128 kbps, 192 kbps, 320 kbps" />
+            android:text="MP3 Stream Copy (Lossless), M4A AAC 128 kbps, M4A AAC 192 kbps, M4A AAC 256 kbps" />
     </com.google.android.material.chip.ChipGroup>
 
     <com.google.android.material.materialswitch.MaterialSwitch
@@ -244,7 +244,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:minHeight="@dimen/touch_target"
-        android:text="Apply Smooth Fade In / Out (switches to re-encode mode)"
+        android:text="Smooth Fade In / Out (Auto-switches output to Native AAC .m4a)"
         android:textAppearance="?attr/textAppearanceBodyLarge" />
 
     <com.google.android.material.textfield.TextInputLayout
@@ -256,7 +256,7 @@
         app:boxCornerRadiusTopEnd="@dimen/control_radius"
         app:boxCornerRadiusBottomStart="@dimen/control_radius"
         app:boxCornerRadiusBottomEnd="@dimen/control_radius"
-        android:hint="My_Trimmed_Track.mp3">
+        android:hint="My_Trimmed_Track">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/input_cut_output_name"

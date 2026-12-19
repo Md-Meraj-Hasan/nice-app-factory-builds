@@ -3463,6 +3463,7 @@ id bounceStart
 id btn_add_files_join
 id btn_browse_local_cut
 id btn_browse_local_join
+id btn_cleanup_pending_temp
 id btn_clear_failed_logs
 id btn_clear_join_queue
 id btn_export_cut
@@ -3491,6 +3492,7 @@ id cancel_button
 id card_about_app
 id card_buffer_engine
 id card_failed_logs_status
+id card_join_compatibility
 id card_local_picker_shortcut
 id card_logger_health
 id card_open_logs_settings

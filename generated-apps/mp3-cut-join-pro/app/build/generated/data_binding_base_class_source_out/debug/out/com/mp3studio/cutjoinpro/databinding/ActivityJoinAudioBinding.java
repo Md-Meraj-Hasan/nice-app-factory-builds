@@ -14,6 +14,7 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.textfield.TextInputEditText;
@@ -39,6 +40,9 @@ public final class ActivityJoinAudioBinding implements ViewBinding {
   public final MaterialButton btnExportJoin;
 
   @NonNull
+  public final MaterialCardView cardJoinCompatibility;
+
+  @NonNull
   public final ChipGroup chipsJoinMode;
 
   @NonNull
@@ -62,15 +66,16 @@ public final class ActivityJoinAudioBinding implements ViewBinding {
   private ActivityJoinAudioBinding(@NonNull NestedScrollView rootView,
       @NonNull MaterialButton btnAddFilesJoin, @NonNull MaterialButton btnBrowseLocalJoin,
       @NonNull MaterialButton btnClearJoinQueue, @NonNull MaterialButton btnExportJoin,
-      @NonNull ChipGroup chipsJoinMode, @NonNull TextInputEditText inputJoinOutputName,
-      @NonNull RecyclerView listJoinQueue, @NonNull LinearLayout statJoinQueue,
-      @NonNull MaterialSwitch switchStripId3Vbr, @NonNull TextView textStreamHint,
-      @NonNull MaterialToolbar toolbarJoin) {
+      @NonNull MaterialCardView cardJoinCompatibility, @NonNull ChipGroup chipsJoinMode,
+      @NonNull TextInputEditText inputJoinOutputName, @NonNull RecyclerView listJoinQueue,
+      @NonNull LinearLayout statJoinQueue, @NonNull MaterialSwitch switchStripId3Vbr,
+      @NonNull TextView textStreamHint, @NonNull MaterialToolbar toolbarJoin) {
     this.rootView = rootView;
     this.btnAddFilesJoin = btnAddFilesJoin;
     this.btnBrowseLocalJoin = btnBrowseLocalJoin;
     this.btnClearJoinQueue = btnClearJoinQueue;
     this.btnExportJoin = btnExportJoin;
+    this.cardJoinCompatibility = cardJoinCompatibility;
     this.chipsJoinMode = chipsJoinMode;
     this.inputJoinOutputName = inputJoinOutputName;
     this.listJoinQueue = listJoinQueue;
@@ -131,6 +136,12 @@ public final class ActivityJoinAudioBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.card_join_compatibility;
+      MaterialCardView cardJoinCompatibility = ViewBindings.findChildViewById(rootView, id);
+      if (cardJoinCompatibility == null) {
+        break missingId;
+      }
+
       id = R.id.chips_join_mode;
       ChipGroup chipsJoinMode = ViewBindings.findChildViewById(rootView, id);
       if (chipsJoinMode == null) {
@@ -174,8 +185,9 @@ public final class ActivityJoinAudioBinding implements ViewBinding {
       }
 
       return new ActivityJoinAudioBinding((NestedScrollView) rootView, btnAddFilesJoin,
-          btnBrowseLocalJoin, btnClearJoinQueue, btnExportJoin, chipsJoinMode, inputJoinOutputName,
-          listJoinQueue, statJoinQueue, switchStripId3Vbr, textStreamHint, toolbarJoin);
+          btnBrowseLocalJoin, btnClearJoinQueue, btnExportJoin, cardJoinCompatibility,
+          chipsJoinMode, inputJoinOutputName, listJoinQueue, statJoinQueue, switchStripId3Vbr,
+          textStreamHint, toolbarJoin);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

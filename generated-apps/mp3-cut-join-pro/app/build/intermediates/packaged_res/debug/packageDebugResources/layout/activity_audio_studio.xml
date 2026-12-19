@@ -78,7 +78,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="12"
+                    android:text="15"
                     android:textAppearance="?attr/textAppearanceTitleMedium"
                     android:textStyle="bold" />
 
@@ -110,7 +110,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="0"
+                    android:text="3"
                     android:textAppearance="?attr/textAppearanceTitleMedium"
                     android:textStyle="bold" />
 
@@ -146,7 +146,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Storage Ready: Music/MP3CutPro (Scoped MediaStore + Safe Permissions) — Tap to Configure"
+                android:text="Storage Ready: Music/MP3CutPro (MediaStore Audio IS_PENDING) — Tap to Configure"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 
@@ -169,7 +169,7 @@
         app:boxCornerRadiusTopEnd="@dimen/control_radius"
         app:boxCornerRadiusBottomStart="@dimen/control_radius"
         app:boxCornerRadiusBottomEnd="@dimen/control_radius"
-        android:hint="Search saved cuts or merged audio...">
+        android:hint="Search saved MP3/M4A cuts or merged audio...">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/input_search_studio"
@@ -248,7 +248,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Pick Large MP3 to Cut — Smooth 64KB Streaming Engine"
+                android:text="Pick Large MP3 to Cut — Lossless 64KB Streaming Engine"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 
@@ -283,7 +283,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Join Multiple MP3 Files — Fast Merge to External Storage"
+                android:text="Join Multiple MP3 Files — Compatibility Guard + Fast Merge"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 
@@ -318,7 +318,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Export &amp; Failed Logs — Safe Error Tracking Active (Tap to inspect)"
+                android:text="Export &amp; Failed Logs — 3 Failed Exports Need Review (Tap to inspect)"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 

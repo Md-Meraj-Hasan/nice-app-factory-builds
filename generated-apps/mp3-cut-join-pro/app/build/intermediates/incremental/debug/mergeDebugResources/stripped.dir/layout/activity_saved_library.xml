@@ -18,7 +18,7 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="?attr/colorSurface"
-        app:title="Saved MP3 Library"
+        app:title="Saved Audio Library"
         app:titleCentered="false"
         app:titleTextColor="?attr/colorOnSurface" />
 
@@ -31,7 +31,7 @@
         app:boxCornerRadiusTopEnd="@dimen/control_radius"
         app:boxCornerRadiusBottomStart="@dimen/control_radius"
         app:boxCornerRadiusBottomEnd="@dimen/control_radius"
-        android:hint="Type file name or size...">
+        android:hint="Type file name, format, or size...">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/input_search_library"
@@ -58,7 +58,7 @@
         android:layout_height="260dp"
         android:layout_marginTop="12dp"
         android:clipToPadding="false"
-        android:contentDescription="External Storage Files (Music/MP3CutPro)"
+        android:contentDescription="External Storage Files (Music / Podcasts / Download MP3CutPro)"
         tools:listitem="@layout/item_record" />
 
     <com.google.android.material.button.MaterialButton
@@ -67,7 +67,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:minHeight="@dimen/touch_target"
-        android:text="Play Selected MP3"
+        android:text="Play Selected Audio (Media3)"
         app:cornerRadius="@dimen/control_radius" />
 
     <com.google.android.material.button.MaterialButton
@@ -76,7 +76,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:minHeight="@dimen/touch_target"
-        android:text="Share Output File"
+        android:text="Share Output File (Safe Content URI)"
         app:cornerRadius="@dimen/control_radius" />
 
     <com.google.android.material.button.MaterialButton
@@ -85,7 +85,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:minHeight="@dimen/touch_target"
-        android:text="Rescan MediaStore &amp; Clean Stale Entries"
+        android:text="Rescan MediaStore &amp; Clean Stale / Pending Drafts"
         app:cornerRadius="@dimen/control_radius" />
 
     <com.google.android.material.button.MaterialButton

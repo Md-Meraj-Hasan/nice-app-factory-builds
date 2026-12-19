@@ -134,7 +134,7 @@
         app:boxCornerRadiusTopEnd="@dimen/control_radius"
         app:boxCornerRadiusBottomStart="@dimen/control_radius"
         app:boxCornerRadiusBottomEnd="@dimen/control_radius"
-        android:hint="Search filename, ERR_SAF_PERMISSION, ERR_LOW_STORAGE...">
+        android:hint="ERR_SAF_PERMISSION, ERR_LOW_STORAGE, ERR_FORMAT_MISMATCH...">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/input_search_logs"
@@ -178,7 +178,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Safe Logger v2: Nullable URI + NonCancellable Writes + Auto Rollback Active"
+                android:text="Safe Logger v2: Nullable URI + NonCancellable Writes + Pending Draft Rollback Active"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 
@@ -198,7 +198,7 @@
         android:layout_height="260dp"
         android:layout_marginTop="12dp"
         android:clipToPadding="false"
-        android:contentDescription="Export History &amp; Diagnostic Details (Tap to view full stack summary)"
+        android:contentDescription="Export History &amp; Diagnostic Details (Tap to view full error summary)"
         tools:listitem="@layout/item_record" />
 
     <com.google.android.material.button.MaterialButton
@@ -207,7 +207,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:minHeight="@dimen/touch_target"
-        android:text="Retry Selected Failed Export"
+        android:text="Retry Selected Failed Export (Auto-Route Cut / Join / Picker)"
         app:cornerRadius="@dimen/control_radius" />
 
     <com.google.android.material.button.MaterialButton
@@ -216,7 +216,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:minHeight="@dimen/touch_target"
-        android:text="Share Diagnostic Log Report"
+        android:text="Share Redacted Diagnostic Report (FileProvider)"
         app:cornerRadius="@dimen/control_radius" />
 
     <com.google.android.material.button.MaterialButton

@@ -43,7 +43,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Local Audio Access: Tap Grant to allow READ_MEDIA_AUDIO (API 33+) or READ_EXTERNAL_STORAGE (API &lt;=32)"
+                android:text="Local Audio Permission: Tap Grant for READ_MEDIA_AUDIO (API 33+) or READ_EXTERNAL_STORAGE (API 26-32) — SAF works without permission"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 
@@ -207,7 +207,7 @@
         android:layout_height="260dp"
         android:layout_marginTop="12dp"
         android:clipToPadding="false"
-        android:contentDescription="Device Audio Files (Tap to select, long-press to preview)"
+        android:contentDescription="Device Audio Files (Tap to select, long-press to preview; MIME &amp; OEM safe)"
         tools:listitem="@layout/item_record" />
 
     <com.google.android.material.button.MaterialButton
