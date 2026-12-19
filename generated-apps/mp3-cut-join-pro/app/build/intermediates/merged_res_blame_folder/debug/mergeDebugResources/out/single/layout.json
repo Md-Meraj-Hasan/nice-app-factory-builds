@@ -1,0 +1,30 @@
+[
+    {
+        "merged": "com.mp3studio.cutjoinpro.app-mergeDebugResources-43:/layout/activity_saved_library.xml",
+        "source": "com.mp3studio.cutjoinpro.app-main-46:/layout/activity_saved_library.xml"
+    },
+    {
+        "merged": "com.mp3studio.cutjoinpro.app-mergeDebugResources-43:/layout/activity_audio_studio.xml",
+        "source": "com.mp3studio.cutjoinpro.app-main-46:/layout/activity_audio_studio.xml"
+    },
+    {
+        "merged": "com.mp3studio.cutjoinpro.app-mergeDebugResources-43:/layout/activity_export_logs.xml",
+        "source": "com.mp3studio.cutjoinpro.app-main-46:/layout/activity_export_logs.xml"
+    },
+    {
+        "merged": "com.mp3studio.cutjoinpro.app-mergeDebugResources-43:/layout/activity_join_audio.xml",
+        "source": "com.mp3studio.cutjoinpro.app-main-46:/layout/activity_join_audio.xml"
+    },
+    {
+        "merged": "com.mp3studio.cutjoinpro.app-mergeDebugResources-43:/layout/item_record.xml",
+        "source": "com.mp3studio.cutjoinpro.app-main-46:/layout/item_record.xml"
+    },
+    {
+        "merged": "com.mp3studio.cutjoinpro.app-mergeDebugResources-43:/layout/activity_settings.xml",
+        "source": "com.mp3studio.cutjoinpro.app-main-46:/layout/activity_settings.xml"
+    },
+    {
+        "merged": "com.mp3studio.cutjoinpro.app-mergeDebugResources-43:/layout/activity_cut_audio.xml",
+        "source": "com.mp3studio.cutjoinpro.app-main-46:/layout/activity_cut_audio.xml"
+    }
+]

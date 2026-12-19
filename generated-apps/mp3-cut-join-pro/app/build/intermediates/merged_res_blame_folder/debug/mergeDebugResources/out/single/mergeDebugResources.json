@@ -1,0 +1,34 @@
+[
+    {
+        "merged": "com.mp3studio.cutjoinpro.app-debug-44:/layout_activity_saved_library.xml.flat",
+        "source": "com.mp3studio.cutjoinpro.app-main-46:/layout/activity_saved_library.xml"
+    },
+    {
+        "merged": "com.mp3studio.cutjoinpro.app-debug-44:/layout_activity_settings.xml.flat",
+        "source": "com.mp3studio.cutjoinpro.app-main-46:/layout/activity_settings.xml"
+    },
+    {
+        "merged": "com.mp3studio.cutjoinpro.app-debug-44:/layout_activity_export_logs.xml.flat",
+        "source": "com.mp3studio.cutjoinpro.app-main-46:/layout/activity_export_logs.xml"
+    },
+    {
+        "merged": "com.mp3studio.cutjoinpro.app-debug-44:/layout_activity_audio_studio.xml.flat",
+        "source": "com.mp3studio.cutjoinpro.app-main-46:/layout/activity_audio_studio.xml"
+    },
+    {
+        "merged": "com.mp3studio.cutjoinpro.app-debug-44:/layout_activity_join_audio.xml.flat",
+        "source": "com.mp3studio.cutjoinpro.app-main-46:/layout/activity_join_audio.xml"
+    },
+    {
+        "merged": "com.mp3studio.cutjoinpro.app-debug-44:/layout_item_record.xml.flat",
+        "source": "com.mp3studio.cutjoinpro.app-main-46:/layout/item_record.xml"
+    },
+    {
+        "merged": "com.mp3studio.cutjoinpro.app-debug-44:/drawable_ic_add.xml.flat",
+        "source": "com.mp3studio.cutjoinpro.app-main-46:/drawable/ic_add.xml"
+    },
+    {
+        "merged": "com.mp3studio.cutjoinpro.app-debug-44:/layout_activity_cut_audio.xml.flat",
+        "source": "com.mp3studio.cutjoinpro.app-main-46:/layout/activity_cut_audio.xml"
+    }
+]

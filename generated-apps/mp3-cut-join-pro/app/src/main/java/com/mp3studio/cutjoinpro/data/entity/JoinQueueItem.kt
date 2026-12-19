@@ -6,7 +6,7 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "join_queue_items")
 data class JoinQueueItem(
     @PrimaryKey(autoGenerate = true)
-    val id: String,
+    val id: Long = 0L,
     val projectId: String? = null,
     val sourceUri: String,
     val displayName: String,
