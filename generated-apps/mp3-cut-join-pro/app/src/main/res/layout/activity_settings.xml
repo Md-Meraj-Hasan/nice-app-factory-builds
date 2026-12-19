@@ -75,6 +75,15 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_open_app_storage_settings"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Open App Info / Storage Permissions Settings"
+        app:cornerRadius="@dimen/control_radius" />
+
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/chips_output_folder"
         android:layout_width="match_parent"
@@ -148,7 +157,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:minHeight="@dimen/touch_target"
-        android:text="Test &amp; Verify Storage Write Access"
+        android:text="Test Storage Open, Write &amp; Share Self-Check"
         app:cornerRadius="@dimen/control_radius" />
 
     <com.google.android.material.button.MaterialButton
@@ -269,7 +278,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="About: MP3 Cut &amp; Join Pro v1.2.0 (APK Bug-Fix Build) | Kotlin + Media3 + Room v2"
+                android:text="About: MP3 Cut &amp; Join Pro v1.3.0 (Storage Open &amp; Share Fix) | Kotlin + Media3 + Room v3"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 

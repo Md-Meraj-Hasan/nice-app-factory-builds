@@ -43,7 +43,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Local Audio Permission: Tap Grant for READ_MEDIA_AUDIO (API 33+) or READ_EXTERNAL_STORAGE (API 26-32) — SAF works without permission"
+                android:text="Storage Access Status: READ_MEDIA_AUDIO (API 33+) / READ_EXTERNAL_STORAGE (API 26-32) — If permanently denied, use App Settings below; SAF &amp; Fallback work without permission"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 
@@ -56,6 +56,15 @@
                 android:textColor="?attr/colorOnSurfaceVariant" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_grant_storage_perm"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Grant Storage Permission (or Open App Settings)"
+        app:cornerRadius="@dimen/control_radius" />
 
     <LinearLayout
         android:id="@+id/stat_local_picker"
@@ -166,7 +175,25 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:minHeight="@dimen/touch_target"
-        android:text="Open System Folder / SAF File Picker (Single or Multi-Select)"
+        android:text="Open System Storage Picker (SAF Single / Multi-Select)"
+        app:cornerRadius="@dimen/control_radius" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_open_get_content_fallback"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Fallback File Manager (GET_CONTENT / All Audio Files)"
+        app:cornerRadius="@dimen/control_radius" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_open_folder_tree"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Pick Local Folder (Music / Downloads / SD Card)"
         app:cornerRadius="@dimen/control_radius" />
 
     <com.google.android.material.textfield.TextInputLayout
@@ -217,6 +244,15 @@
         android:layout_marginTop="12dp"
         android:minHeight="@dimen/touch_target"
         android:text="Refresh &amp; Rescan Local Storage"
+        app:cornerRadius="@dimen/control_radius" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_share_local_selected"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Share Selected Local Audio (Safe URI + ClipData + Fallback)"
         app:cornerRadius="@dimen/control_radius" />
 
     <com.google.android.material.button.MaterialButton

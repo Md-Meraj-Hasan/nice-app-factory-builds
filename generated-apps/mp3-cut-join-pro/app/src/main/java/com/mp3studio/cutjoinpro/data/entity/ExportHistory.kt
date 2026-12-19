@@ -6,7 +6,7 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "export_history")
 data class ExportHistory(
     @PrimaryKey(autoGenerate = true)
-    val id: Long = 0L,
+    val id: String,
     val outputFileName: String,
     val externalUri: String? = null,
     val mode: String,
