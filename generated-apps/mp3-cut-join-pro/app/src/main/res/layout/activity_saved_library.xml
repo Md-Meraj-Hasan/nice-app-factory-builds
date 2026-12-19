@@ -79,5 +79,14 @@
         android:text="Share Output File"
         app:cornerRadius="@dimen/control_radius" />
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_open_export_logs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="View Export &amp; Failed Logs"
+        app:cornerRadius="@dimen/control_radius" />
+
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

@@ -55,6 +55,10 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, JoinAudioActivity::class.java))
         }
 
+        binding.card_failed_logs_status.setOnClickListener {
+            startActivity(Intent(this, ExportLogsActivity::class.java))
+        }
+
         binding.fab_new_cut.setOnClickListener {
             startActivity(Intent(this, CutAudioActivity::class.java))
         }

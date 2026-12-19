@@ -6,13 +6,13 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "audio_projects")
 data class AudioProject(
     @PrimaryKey(autoGenerate = true)
-    val id: Long = 0L,
+    val id: String,
     val title: String,
     val contentUri: String,
     val externalPath: String,
     val operationType: String,
-    val durationMs: String,
-    val fileSizeBytes: String,
-    val bitrateKbps: String? = null,
-    val createdAt: String
+    val durationMs: Long,
+    val fileSizeBytes: Long,
+    val bitrateKbps: Int? = null,
+    val createdAt: Long
 )

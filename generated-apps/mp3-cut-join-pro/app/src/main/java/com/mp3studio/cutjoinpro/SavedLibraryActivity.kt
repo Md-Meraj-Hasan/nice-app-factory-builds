@@ -58,9 +58,13 @@ class SavedLibraryActivity : AppCompatActivity() {
         binding.btn_share_selected.setOnClickListener {
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
-                putExtra(Intent.EXTRA_TEXT, "MP3 Cut & Join Pro — Fast, smooth standalone Kotlin MP3 Cutter and Joiner engineered for large audio files using chunked streaming buffers, SAF file picker, Media3 playback preview, Room history tracking, and direct saving to external storage.")
+                putExtra(Intent.EXTRA_TEXT, "MP3 Cut & Join Pro — Fast, smooth standalone Kotlin MP3 Cutter and Joiner engineered for large audio files using chunked 64KB streaming buffers, SAF file picker, Media3 playback preview, resilient Room export/failed-log diagnostics, atomic MediaStore saving to external storage, and safe WorkManager background exports.")
             }
             startActivity(Intent.createChooser(shareIntent, "Share MP3 Cut & Join Pro"))
+        }
+
+        binding.btn_open_export_logs.setOnClickListener {
+            startActivity(Intent(this, ExportLogsActivity::class.java))
         }
     }
 }

@@ -22,7 +22,7 @@ class CutAudioActivity : AppCompatActivity() {
         }
 
         binding.card_selected_file_cut.setOnClickListener {
-            Snackbar.make(binding.root, "No file selected — Tap Pick MP3 (Supports 500MB+ files)", Snackbar.LENGTH_SHORT).show()
+            Snackbar.make(binding.root, "No file selected — Tap Pick MP3 (Supports 500MB+ files via SAF streaming)", Snackbar.LENGTH_SHORT).show()
         }
 
         binding.btn_pick_mp3_cut.setOnClickListener {
@@ -30,7 +30,7 @@ class CutAudioActivity : AppCompatActivity() {
         }
 
         binding.btn_preview_cut.setOnClickListener {
-            Snackbar.make(binding.root, "Preview Selected Segment", Snackbar.LENGTH_SHORT).show()
+            Snackbar.make(binding.root, "Preview Selected Segment (Media3)", Snackbar.LENGTH_SHORT).show()
         }
 
         binding.btn_export_cut.setOnClickListener {

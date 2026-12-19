@@ -43,7 +43,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="No file selected — Tap Pick MP3 (Supports 500MB+ files)"
+                android:text="No file selected — Tap Pick MP3 (Supports 500MB+ files via SAF streaming)"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 
@@ -85,7 +85,7 @@
         app:boxCornerRadiusTopEnd="@dimen/control_radius"
         app:boxCornerRadiusBottomStart="@dimen/control_radius"
         app:boxCornerRadiusBottomEnd="@dimen/control_radius"
-        android:hint="00:15">
+        android:hint="00:15 (must be less than End Time)">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/input_start_time"
@@ -103,7 +103,7 @@
         app:boxCornerRadiusTopEnd="@dimen/control_radius"
         app:boxCornerRadiusBottomStart="@dimen/control_radius"
         app:boxCornerRadiusBottomEnd="@dimen/control_radius"
-        android:hint="03:45">
+        android:hint="03:45 (max track duration)">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/input_end_time"
@@ -132,7 +132,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:minHeight="@dimen/touch_target"
-        android:text="Apply Smooth Fade In / Fade Out"
+        android:text="Apply Smooth Fade In / Out (switches to re-encode mode)"
         android:textAppearance="?attr/textAppearanceBodyLarge" />
 
     <com.google.android.material.textfield.TextInputLayout
@@ -159,7 +159,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:minHeight="@dimen/touch_target"
-        android:text="Preview Selected Segment"
+        android:text="Preview Selected Segment (Media3)"
         app:cornerRadius="@dimen/control_radius" />
 
     <com.google.android.material.button.MaterialButton

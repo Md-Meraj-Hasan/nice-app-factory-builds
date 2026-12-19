@@ -24,6 +24,7 @@
         <activity android:name=".CutAudioActivity" android:exported="false" />
         <activity android:name=".JoinAudioActivity" android:exported="false" />
         <activity android:name=".SavedLibraryActivity" android:exported="false" />
+        <activity android:name=".ExportLogsActivity" android:exported="false" />
         <activity android:name=".SettingsActivity" android:exported="false" />
         <service
             android:name=".service.PlaybackService"
