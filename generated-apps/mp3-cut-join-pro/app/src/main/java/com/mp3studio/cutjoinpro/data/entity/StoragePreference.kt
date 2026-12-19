@@ -6,8 +6,9 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "storage_preferences")
 data class StoragePreference(
     @PrimaryKey(autoGenerate = true)
-    val id: Long = 0L,
+    val id: String,
     val outputRelativePath: String,
+    val mediaStoreCollection: String,
     val bufferSizeBytes: Int,
     val persistSafPermissions: Boolean,
     val autoRenameDuplicates: Boolean,

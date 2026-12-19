@@ -125,6 +125,41 @@
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
 
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_join_compatibility"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:cardCornerRadius="@dimen/card_radius"
+        app:cardElevation="0dp"
+        app:strokeColor="?attr/colorOutlineVariant"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_md">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Format Guard: Checking Sample Rate &amp; Channels — Fast MP3 Concat requires matching Hz/Channels; mismatched clips auto-offer AAC .m4a"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Tap to open details"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_browse_local_join"
         android:layout_width="match_parent"
@@ -149,7 +184,7 @@
         android:layout_height="260dp"
         android:layout_marginTop="12dp"
         android:clipToPadding="false"
-        android:contentDescription="Audio Clips Merge Queue (Drag to reorder, swipe to remove)"
+        android:contentDescription="Audio Clips Merge Queue (Shows Hz/Channels; drag to reorder, swipe to remove)"
         tools:listitem="@layout/item_record" />
 
     <com.google.android.material.materialswitch.MaterialSwitch
@@ -172,7 +207,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:checked="true"
-            android:text="Fast Frame Concat (ID3 Strip), Smooth 2s Crossfade (Re-encode), Volume Match (Re-encode)" />
+            android:text="Fast MP3 Concat (Matching Format), Smooth 2s Crossfade (AAC .m4a), Volume Match (AAC .m4a)" />
     </com.google.android.material.chip.ChipGroup>
 
     <com.google.android.material.textfield.TextInputLayout
@@ -184,7 +219,7 @@
         app:boxCornerRadiusTopEnd="@dimen/control_radius"
         app:boxCornerRadiusBottomStart="@dimen/control_radius"
         app:boxCornerRadiusBottomEnd="@dimen/control_radius"
-        android:hint="Combined_Mix_Final.mp3">
+        android:hint="Combined_Mix_Final">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/input_join_output_name"
@@ -198,7 +233,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:text="Saves atomically to your selected MediaStore folder (default Music/MP3CutPro) via IS_PENDING and logs full diagnostics to Export Logs if interrupted."
+        android:text="Saves atomically via MediaStore IS_PENDING to your valid output folder (default Music/MP3CutPro) using Android 14/15-safe WorkManager foreground export."
         android:textAppearance="?attr/textAppearanceBodyLarge"
         android:textSize="15sp" />
 
