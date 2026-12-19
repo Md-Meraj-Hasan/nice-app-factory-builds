@@ -16,33 +16,33 @@ class CutAudioActivity : AppCompatActivity() {
         binding = ActivityCutAudioBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.switch_fade_effect.setOnCheckedChangeListener { _, isChecked ->
+        binding.switchFadeEffect.setOnCheckedChangeListener { _, isChecked ->
             AppCompatDelegate.setDefaultNightMode(
                 if (isChecked) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
             )
         }
 
-        binding.card_selected_file_cut.setOnClickListener {
+        binding.cardSelectedFileCut.setOnClickListener {
             Snackbar.make(binding.root, "No file selected — Pick MP3 via Local Storage or SAF (Supports 500MB+ streaming)", Snackbar.LENGTH_SHORT).show()
         }
 
-        binding.btn_browse_local_cut.setOnClickListener {
+        binding.btnBrowseLocalCut.setOnClickListener {
             startActivity(Intent(this, LocalFilePickerActivity::class.java))
         }
 
-        binding.btn_pick_mp3_cut.setOnClickListener {
+        binding.btnPickMp3Cut.setOnClickListener {
             Snackbar.make(binding.root, "Pick MP3 File from Device (SAF)", Snackbar.LENGTH_SHORT).show()
         }
 
-        binding.btn_preview_cut.setOnClickListener {
+        binding.btnPreviewCut.setOnClickListener {
             Snackbar.make(binding.root, "Preview Selected Segment (Media3)", Snackbar.LENGTH_SHORT).show()
         }
 
-        binding.btn_reset_trim.setOnClickListener {
+        binding.btnResetTrim.setOnClickListener {
             Snackbar.make(binding.root, "Reset Trim & Clear Selection", Snackbar.LENGTH_SHORT).show()
         }
 
-        binding.btn_export_cut.setOnClickListener {
+        binding.btnExportCut.setOnClickListener {
             Snackbar.make(binding.root, "Cut & Save to External Storage", Snackbar.LENGTH_SHORT).show()
         }
     }

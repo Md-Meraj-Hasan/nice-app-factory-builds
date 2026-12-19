@@ -7,15 +7,18 @@ import androidx.room.EntityDeletionOrUpdateAdapter;
 import androidx.room.EntityInsertionAdapter;
 import androidx.room.RoomDatabase;
 import androidx.room.RoomSQLiteQuery;
+import androidx.room.util.CursorUtil;
 import androidx.room.util.DBUtil;
 import androidx.sqlite.db.SupportSQLiteStatement;
 import com.mp3studio.cutjoinpro.data.entity.LocalAudioSource;
 import java.lang.Class;
 import java.lang.Exception;
+import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
 import java.lang.SuppressWarnings;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.Callable;
@@ -45,7 +48,7 @@ public final class LocalAudioSourceDao_Impl implements LocalAudioSourceDao {
       @Override
       protected void bind(@NonNull final SupportSQLiteStatement statement,
           @NonNull final LocalAudioSource entity) {
-        statement.bindString(1, entity.getId());
+        statement.bindLong(1, entity.getId());
         statement.bindString(2, entity.getUriString());
         statement.bindString(3, entity.getDisplayName());
         statement.bindString(4, entity.getFolderName());
@@ -77,7 +80,7 @@ public final class LocalAudioSourceDao_Impl implements LocalAudioSourceDao {
       @Override
       protected void bind(@NonNull final SupportSQLiteStatement statement,
           @NonNull final LocalAudioSource entity) {
-        statement.bindString(1, entity.getId());
+        statement.bindLong(1, entity.getId());
       }
     };
   }
@@ -128,6 +131,55 @@ public final class LocalAudioSourceDao_Impl implements LocalAudioSourceDao {
       public List<LocalAudioSource> call() throws Exception {
         final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
         try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfUriString = CursorUtil.getColumnIndexOrThrow(_cursor, "uriString");
+          final int _cursorIndexOfDisplayName = CursorUtil.getColumnIndexOrThrow(_cursor, "displayName");
+          final int _cursorIndexOfFolderName = CursorUtil.getColumnIndexOrThrow(_cursor, "folderName");
+          final int _cursorIndexOfDurationMs = CursorUtil.getColumnIndexOrThrow(_cursor, "durationMs");
+          final int _cursorIndexOfFileSizeBytes = CursorUtil.getColumnIndexOrThrow(_cursor, "fileSizeBytes");
+          final int _cursorIndexOfBitrateKbps = CursorUtil.getColumnIndexOrThrow(_cursor, "bitrateKbps");
+          final int _cursorIndexOfSampleRateHz = CursorUtil.getColumnIndexOrThrow(_cursor, "sampleRateHz");
+          final int _cursorIndexOfMimeType = CursorUtil.getColumnIndexOrThrow(_cursor, "mimeType");
+          final int _cursorIndexOfDateModified = CursorUtil.getColumnIndexOrThrow(_cursor, "dateModified");
+          final int _cursorIndexOfHasPersistableRead = CursorUtil.getColumnIndexOrThrow(_cursor, "hasPersistableRead");
+          final List<LocalAudioSource> _result = new ArrayList<LocalAudioSource>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final LocalAudioSource _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpUriString;
+            _tmpUriString = _cursor.getString(_cursorIndexOfUriString);
+            final String _tmpDisplayName;
+            _tmpDisplayName = _cursor.getString(_cursorIndexOfDisplayName);
+            final String _tmpFolderName;
+            _tmpFolderName = _cursor.getString(_cursorIndexOfFolderName);
+            final long _tmpDurationMs;
+            _tmpDurationMs = _cursor.getLong(_cursorIndexOfDurationMs);
+            final long _tmpFileSizeBytes;
+            _tmpFileSizeBytes = _cursor.getLong(_cursorIndexOfFileSizeBytes);
+            final Integer _tmpBitrateKbps;
+            if (_cursor.isNull(_cursorIndexOfBitrateKbps)) {
+              _tmpBitrateKbps = null;
+            } else {
+              _tmpBitrateKbps = _cursor.getInt(_cursorIndexOfBitrateKbps);
+            }
+            final Integer _tmpSampleRateHz;
+            if (_cursor.isNull(_cursorIndexOfSampleRateHz)) {
+              _tmpSampleRateHz = null;
+            } else {
+              _tmpSampleRateHz = _cursor.getInt(_cursorIndexOfSampleRateHz);
+            }
+            final String _tmpMimeType;
+            _tmpMimeType = _cursor.getString(_cursorIndexOfMimeType);
+            final long _tmpDateModified;
+            _tmpDateModified = _cursor.getLong(_cursorIndexOfDateModified);
+            final boolean _tmpHasPersistableRead;
+            final int _tmp;
+            _tmp = _cursor.getInt(_cursorIndexOfHasPersistableRead);
+            _tmpHasPersistableRead = _tmp != 0;
+            _item = new LocalAudioSource(_tmpId,_tmpUriString,_tmpDisplayName,_tmpFolderName,_tmpDurationMs,_tmpFileSizeBytes,_tmpBitrateKbps,_tmpSampleRateHz,_tmpMimeType,_tmpDateModified,_tmpHasPersistableRead);
+            _result.add(_item);
+          }
           return _result;
         } finally {
           _cursor.close();
