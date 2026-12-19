@@ -32,8 +32,8 @@ class MainActivity : AppCompatActivity() {
                 Snackbar.make(binding.root, "Selected: ${item.title}", Snackbar.LENGTH_SHORT).show()
             }
         )
-        binding.list_recent_exports.layoutManager = LinearLayoutManager(this)
-        binding.list_recent_exports.adapter = adapter
+        binding.listRecentExports.layoutManager = LinearLayoutManager(this)
+        binding.listRecentExports.adapter = adapter
         adapter.submitList(listOf(
             UiRecord(1L, "Podcast_Ep12_Trim.mp3 (42 MB)", "Saved locally · Ready"),
             UiRecord(2L, "Bhajan_Mix_Joined.mp3 (118 MB)", "Saved locally · Ready"),
@@ -43,23 +43,23 @@ class MainActivity : AppCompatActivity() {
             UiRecord(6L, "Interview_Final_Edit.mp3 (63 MB)", "Saved locally · Ready")
         ))
 
-        binding.input_search_studio.doOnTextChanged { text, _, _, _ ->
+        binding.inputSearchStudio.doOnTextChanged { text, _, _, _ ->
             adapter.filter(text?.toString().orEmpty())
         }
 
-        binding.card_quick_pick_cut.setOnClickListener {
+        binding.cardQuickPickCut.setOnClickListener {
             startActivity(Intent(this, CutAudioActivity::class.java))
         }
 
-        binding.card_quick_pick_join.setOnClickListener {
+        binding.cardQuickPickJoin.setOnClickListener {
             startActivity(Intent(this, JoinAudioActivity::class.java))
         }
 
-        binding.card_failed_logs_status.setOnClickListener {
+        binding.cardFailedLogsStatus.setOnClickListener {
             startActivity(Intent(this, ExportLogsActivity::class.java))
         }
 
-        binding.fab_new_cut.setOnClickListener {
+        binding.fabNewCut.setOnClickListener {
             startActivity(Intent(this, CutAudioActivity::class.java))
         }
 

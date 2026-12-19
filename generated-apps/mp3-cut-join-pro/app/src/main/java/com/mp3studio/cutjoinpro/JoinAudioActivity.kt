@@ -27,8 +27,8 @@ class JoinAudioActivity : AppCompatActivity() {
                 Snackbar.make(binding.root, "Selected: ${item.title}", Snackbar.LENGTH_SHORT).show()
             }
         )
-        binding.list_join_queue.layoutManager = LinearLayoutManager(this)
-        binding.list_join_queue.adapter = adapter
+        binding.listJoinQueue.layoutManager = LinearLayoutManager(this)
+        binding.listJoinQueue.adapter = adapter
         adapter.submitList(listOf(
             UiRecord(1L, "Podcast_Ep12_Trim.mp3 (42 MB)", "Saved locally · Ready"),
             UiRecord(2L, "Bhajan_Mix_Joined.mp3 (118 MB)", "Saved locally · Ready"),
@@ -38,15 +38,15 @@ class JoinAudioActivity : AppCompatActivity() {
             UiRecord(6L, "Interview_Final_Edit.mp3 (63 MB)", "Saved locally · Ready")
         ))
 
-        binding.input_join_output_name.doOnTextChanged { text, _, _, _ ->
+        binding.inputJoinOutputName.doOnTextChanged { text, _, _, _ ->
             adapter.filter(text?.toString().orEmpty())
         }
 
-        binding.btn_add_files_join.setOnClickListener {
+        binding.btnAddFilesJoin.setOnClickListener {
             Snackbar.make(binding.root, "Add MP3 Files (Multi-Pick SAF)", Snackbar.LENGTH_SHORT).show()
         }
 
-        binding.btn_export_join.setOnClickListener {
+        binding.btnExportJoin.setOnClickListener {
             val input = android.widget.EditText(this).apply { hint = "Enter title..." }
             MaterialAlertDialogBuilder(this)
                 .setTitle("Merge & Save to External Storage")

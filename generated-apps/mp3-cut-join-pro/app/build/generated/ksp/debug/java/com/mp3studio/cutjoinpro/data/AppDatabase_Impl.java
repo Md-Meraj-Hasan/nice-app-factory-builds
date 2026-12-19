@@ -44,11 +44,11 @@ public final class AppDatabase_Impl extends AppDatabase {
     final SupportSQLiteOpenHelper.Callback _openCallback = new RoomOpenHelper(config, new RoomOpenHelper.Delegate(1) {
       @Override
       public void createAllTables(@NonNull final SupportSQLiteDatabase db) {
-        db.execSQL("CREATE TABLE IF NOT EXISTS `audio_projects` (`id` TEXT PRIMARY KEY AUTOINCREMENT NOT NULL, `title` TEXT NOT NULL, `contentUri` TEXT NOT NULL, `externalPath` TEXT NOT NULL, `operationType` TEXT NOT NULL, `durationMs` INTEGER NOT NULL, `fileSizeBytes` INTEGER NOT NULL, `bitrateKbps` INTEGER, `createdAt` INTEGER NOT NULL)");
-        db.execSQL("CREATE TABLE IF NOT EXISTS `join_queue_items` (`id` TEXT PRIMARY KEY AUTOINCREMENT NOT NULL, `projectId` TEXT, `sourceUri` TEXT NOT NULL, `displayName` TEXT NOT NULL, `durationMs` INTEGER NOT NULL, `fileSizeBytes` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL)");
-        db.execSQL("CREATE TABLE IF NOT EXISTS `export_history` (`id` TEXT PRIMARY KEY AUTOINCREMENT NOT NULL, `outputFileName` TEXT NOT NULL, `externalUri` TEXT, `mode` TEXT NOT NULL, `status` TEXT NOT NULL, `errorCode` TEXT, `errorMessage` TEXT, `diagnosticLog` TEXT, `sourceInfo` TEXT, `retryCount` INTEGER NOT NULL, `durationMs` INTEGER, `completedAt` INTEGER NOT NULL)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS `audio_projects` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `title` TEXT NOT NULL, `contentUri` TEXT NOT NULL, `externalPath` TEXT NOT NULL, `operationType` TEXT NOT NULL, `durationMs` INTEGER NOT NULL, `fileSizeBytes` INTEGER NOT NULL, `bitrateKbps` INTEGER, `createdAt` INTEGER NOT NULL)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS `join_queue_items` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `projectId` TEXT, `sourceUri` TEXT NOT NULL, `displayName` TEXT NOT NULL, `durationMs` INTEGER NOT NULL, `fileSizeBytes` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS `export_history` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `outputFileName` TEXT NOT NULL, `externalUri` TEXT, `mode` TEXT NOT NULL, `status` TEXT NOT NULL, `errorCode` TEXT, `errorMessage` TEXT, `diagnosticLog` TEXT, `sourceInfo` TEXT, `retryCount` INTEGER NOT NULL, `durationMs` INTEGER, `completedAt` INTEGER NOT NULL)");
         db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)");
-        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '36592a57297a7af008f8ae508b1b3f90')");
+        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '46da003b4d9784804ee121ce4f0d9504')");
       }
 
       @Override
@@ -100,7 +100,7 @@ public final class AppDatabase_Impl extends AppDatabase {
       public RoomOpenHelper.ValidationResult onValidateSchema(
           @NonNull final SupportSQLiteDatabase db) {
         final HashMap<String, TableInfo.Column> _columnsAudioProjects = new HashMap<String, TableInfo.Column>(9);
-        _columnsAudioProjects.put("id", new TableInfo.Column("id", "TEXT", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsAudioProjects.put("id", new TableInfo.Column("id", "INTEGER", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsAudioProjects.put("title", new TableInfo.Column("title", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsAudioProjects.put("contentUri", new TableInfo.Column("contentUri", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsAudioProjects.put("externalPath", new TableInfo.Column("externalPath", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
@@ -119,7 +119,7 @@ public final class AppDatabase_Impl extends AppDatabase {
                   + " Found:\n" + _existingAudioProjects);
         }
         final HashMap<String, TableInfo.Column> _columnsJoinQueueItems = new HashMap<String, TableInfo.Column>(7);
-        _columnsJoinQueueItems.put("id", new TableInfo.Column("id", "TEXT", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsJoinQueueItems.put("id", new TableInfo.Column("id", "INTEGER", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsJoinQueueItems.put("projectId", new TableInfo.Column("projectId", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsJoinQueueItems.put("sourceUri", new TableInfo.Column("sourceUri", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsJoinQueueItems.put("displayName", new TableInfo.Column("displayName", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
@@ -136,7 +136,7 @@ public final class AppDatabase_Impl extends AppDatabase {
                   + " Found:\n" + _existingJoinQueueItems);
         }
         final HashMap<String, TableInfo.Column> _columnsExportHistory = new HashMap<String, TableInfo.Column>(12);
-        _columnsExportHistory.put("id", new TableInfo.Column("id", "TEXT", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsExportHistory.put("id", new TableInfo.Column("id", "INTEGER", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsExportHistory.put("outputFileName", new TableInfo.Column("outputFileName", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsExportHistory.put("externalUri", new TableInfo.Column("externalUri", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsExportHistory.put("mode", new TableInfo.Column("mode", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
@@ -159,7 +159,7 @@ public final class AppDatabase_Impl extends AppDatabase {
         }
         return new RoomOpenHelper.ValidationResult(true, null);
       }
-    }, "36592a57297a7af008f8ae508b1b3f90", "f91eabec81d0b4fa5f79dd0c720eed79");
+    }, "46da003b4d9784804ee121ce4f0d9504", "2eb3e0ce70e89f56b2d45f4277f77897");
     final SupportSQLiteOpenHelper.Configuration _sqliteConfig = SupportSQLiteOpenHelper.Configuration.builder(config.context).name(config.name).callback(_openCallback).build();
     final SupportSQLiteOpenHelper _helper = config.sqliteOpenHelperFactory.create(_sqliteConfig);
     return _helper;
