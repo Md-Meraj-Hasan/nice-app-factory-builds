@@ -146,7 +146,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Storage Ready: Music/MP3CutPro (MediaStore Audio IS_PENDING) — Tap to Configure"
+                android:text="Storage Ready: Music/MP3CutPro (Open &amp; Share Fix v1.3.0) — Tap to Configure &amp; Self-Test"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 
@@ -213,7 +213,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Browse Local Storage MP3 Picker — Scan Music, Downloads &amp; Folders (SAF + MediaStore)"
+                android:text="Open Local Storage MP3 Picker — Scan, Browse, Folder Tree &amp; Share (SAF + Fallback)"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 

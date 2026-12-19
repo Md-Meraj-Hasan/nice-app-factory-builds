@@ -175,7 +175,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:minHeight="@dimen/touch_target"
-        android:text="Add MP3 Files (Multi-Pick SAF)"
+        android:text="Add MP3 Files (SAF Multi-Pick + Fallback)"
         app:cornerRadius="@dimen/control_radius" />
 
     <androidx.recyclerview.widget.RecyclerView

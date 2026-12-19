@@ -27,6 +27,9 @@ public final class ActivitySettingsBinding implements ViewBinding {
   public final MaterialButton btnCleanupPendingTemp;
 
   @NonNull
+  public final MaterialButton btnOpenAppStorageSettings;
+
+  @NonNull
   public final MaterialButton btnOpenLocalPickerSettings;
 
   @NonNull
@@ -70,6 +73,7 @@ public final class ActivitySettingsBinding implements ViewBinding {
 
   private ActivitySettingsBinding(@NonNull NestedScrollView rootView,
       @NonNull MaterialButton btnCleanupPendingTemp,
+      @NonNull MaterialButton btnOpenAppStorageSettings,
       @NonNull MaterialButton btnOpenLocalPickerSettings, @NonNull MaterialButton btnShareApp,
       @NonNull MaterialButton btnVerifyStorageWrite, @NonNull MaterialCardView cardAboutApp,
       @NonNull MaterialCardView cardBufferEngine, @NonNull MaterialCardView cardOpenLogsSettings,
@@ -79,6 +83,7 @@ public final class ActivitySettingsBinding implements ViewBinding {
       @NonNull MaterialSwitch switchSafPersist, @NonNull MaterialToolbar toolbarSettings) {
     this.rootView = rootView;
     this.btnCleanupPendingTemp = btnCleanupPendingTemp;
+    this.btnOpenAppStorageSettings = btnOpenAppStorageSettings;
     this.btnOpenLocalPickerSettings = btnOpenLocalPickerSettings;
     this.btnShareApp = btnShareApp;
     this.btnVerifyStorageWrite = btnVerifyStorageWrite;
@@ -125,6 +130,12 @@ public final class ActivitySettingsBinding implements ViewBinding {
       id = R.id.btn_cleanup_pending_temp;
       MaterialButton btnCleanupPendingTemp = ViewBindings.findChildViewById(rootView, id);
       if (btnCleanupPendingTemp == null) {
+        break missingId;
+      }
+
+      id = R.id.btn_open_app_storage_settings;
+      MaterialButton btnOpenAppStorageSettings = ViewBindings.findChildViewById(rootView, id);
+      if (btnOpenAppStorageSettings == null) {
         break missingId;
       }
 
@@ -213,10 +224,10 @@ public final class ActivitySettingsBinding implements ViewBinding {
       }
 
       return new ActivitySettingsBinding((NestedScrollView) rootView, btnCleanupPendingTemp,
-          btnOpenLocalPickerSettings, btnShareApp, btnVerifyStorageWrite, cardAboutApp,
-          cardBufferEngine, cardOpenLogsSettings, cardStoragePath, cardStoragePermissions,
-          chipsOutputFolder, switchAutoCleanupTemp, switchDarkTheme, switchExportAlerts,
-          switchSafPersist, toolbarSettings);
+          btnOpenAppStorageSettings, btnOpenLocalPickerSettings, btnShareApp, btnVerifyStorageWrite,
+          cardAboutApp, cardBufferEngine, cardOpenLogsSettings, cardStoragePath,
+          cardStoragePermissions, chipsOutputFolder, switchAutoCleanupTemp, switchDarkTheme,
+          switchExportAlerts, switchSafPersist, toolbarSettings);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

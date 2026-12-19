@@ -72,7 +72,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:minHeight="@dimen/touch_target"
-        android:text="Pick MP3 File from Device (SAF)"
+        android:text="Pick MP3 from Device (SAF + GET_CONTENT Fallback)"
         app:cornerRadius="@dimen/control_radius" />
 
     <LinearLayout

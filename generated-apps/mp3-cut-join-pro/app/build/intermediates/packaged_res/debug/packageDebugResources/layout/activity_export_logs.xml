@@ -134,7 +134,7 @@
         app:boxCornerRadiusTopEnd="@dimen/control_radius"
         app:boxCornerRadiusBottomStart="@dimen/control_radius"
         app:boxCornerRadiusBottomEnd="@dimen/control_radius"
-        android:hint="ERR_SAF_PERMISSION, ERR_LOW_STORAGE, ERR_FORMAT_MISMATCH...">
+        android:hint="ERR_PICKER_UNAVAILABLE, ERR_SHARE_FAILED, ERR_FILE_PROVIDER_ROOT, ERR_SAF_PERMISSION...">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/input_search_logs"
@@ -178,7 +178,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Safe Logger v2: Nullable URI + NonCancellable Writes + Pending Draft Rollback Active"
+                android:text="Safe Logger v3: Nullable URI + NonCancellable Writes + Picker/Share Diagnostics Active"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 
@@ -216,7 +216,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:minHeight="@dimen/touch_target"
-        android:text="Share Redacted Diagnostic Report (FileProvider)"
+        android:text="Share Redacted Diagnostic Report (Safe FileProvider + ClipData)"
         app:cornerRadius="@dimen/control_radius" />
 
     <com.google.android.material.button.MaterialButton

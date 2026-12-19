@@ -26,6 +26,15 @@ public final class ActivityLocalFilePickerBinding implements ViewBinding {
   private final NestedScrollView rootView;
 
   @NonNull
+  public final MaterialButton btnGrantStoragePerm;
+
+  @NonNull
+  public final MaterialButton btnOpenFolderTree;
+
+  @NonNull
+  public final MaterialButton btnOpenGetContentFallback;
+
+  @NonNull
   public final MaterialButton btnOpenSafMulti;
 
   @NonNull
@@ -36,6 +45,9 @@ public final class ActivityLocalFilePickerBinding implements ViewBinding {
 
   @NonNull
   public final MaterialButton btnSendToJoin;
+
+  @NonNull
+  public final MaterialButton btnShareLocalSelected;
 
   @NonNull
   public final MaterialCardView cardStoragePermBanner;
@@ -56,16 +68,22 @@ public final class ActivityLocalFilePickerBinding implements ViewBinding {
   public final MaterialToolbar toolbarLocalPicker;
 
   private ActivityLocalFilePickerBinding(@NonNull NestedScrollView rootView,
-      @NonNull MaterialButton btnOpenSafMulti, @NonNull MaterialButton btnRescanLocalAudio,
-      @NonNull MaterialButton btnSendToCut, @NonNull MaterialButton btnSendToJoin,
+      @NonNull MaterialButton btnGrantStoragePerm, @NonNull MaterialButton btnOpenFolderTree,
+      @NonNull MaterialButton btnOpenGetContentFallback, @NonNull MaterialButton btnOpenSafMulti,
+      @NonNull MaterialButton btnRescanLocalAudio, @NonNull MaterialButton btnSendToCut,
+      @NonNull MaterialButton btnSendToJoin, @NonNull MaterialButton btnShareLocalSelected,
       @NonNull MaterialCardView cardStoragePermBanner, @NonNull ChipGroup chipsLocalFolders,
       @NonNull TextInputEditText inputSearchLocalMp3, @NonNull RecyclerView listLocalMp3Files,
       @NonNull LinearLayout statLocalPicker, @NonNull MaterialToolbar toolbarLocalPicker) {
     this.rootView = rootView;
+    this.btnGrantStoragePerm = btnGrantStoragePerm;
+    this.btnOpenFolderTree = btnOpenFolderTree;
+    this.btnOpenGetContentFallback = btnOpenGetContentFallback;
     this.btnOpenSafMulti = btnOpenSafMulti;
     this.btnRescanLocalAudio = btnRescanLocalAudio;
     this.btnSendToCut = btnSendToCut;
     this.btnSendToJoin = btnSendToJoin;
+    this.btnShareLocalSelected = btnShareLocalSelected;
     this.cardStoragePermBanner = cardStoragePermBanner;
     this.chipsLocalFolders = chipsLocalFolders;
     this.inputSearchLocalMp3 = inputSearchLocalMp3;
@@ -101,6 +119,24 @@ public final class ActivityLocalFilePickerBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.btn_grant_storage_perm;
+      MaterialButton btnGrantStoragePerm = ViewBindings.findChildViewById(rootView, id);
+      if (btnGrantStoragePerm == null) {
+        break missingId;
+      }
+
+      id = R.id.btn_open_folder_tree;
+      MaterialButton btnOpenFolderTree = ViewBindings.findChildViewById(rootView, id);
+      if (btnOpenFolderTree == null) {
+        break missingId;
+      }
+
+      id = R.id.btn_open_get_content_fallback;
+      MaterialButton btnOpenGetContentFallback = ViewBindings.findChildViewById(rootView, id);
+      if (btnOpenGetContentFallback == null) {
+        break missingId;
+      }
+
       id = R.id.btn_open_saf_multi;
       MaterialButton btnOpenSafMulti = ViewBindings.findChildViewById(rootView, id);
       if (btnOpenSafMulti == null) {
@@ -122,6 +158,12 @@ public final class ActivityLocalFilePickerBinding implements ViewBinding {
       id = R.id.btn_send_to_join;
       MaterialButton btnSendToJoin = ViewBindings.findChildViewById(rootView, id);
       if (btnSendToJoin == null) {
+        break missingId;
+      }
+
+      id = R.id.btn_share_local_selected;
+      MaterialButton btnShareLocalSelected = ViewBindings.findChildViewById(rootView, id);
+      if (btnShareLocalSelected == null) {
         break missingId;
       }
 
@@ -161,8 +203,9 @@ public final class ActivityLocalFilePickerBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivityLocalFilePickerBinding((NestedScrollView) rootView, btnOpenSafMulti,
-          btnRescanLocalAudio, btnSendToCut, btnSendToJoin, cardStoragePermBanner,
+      return new ActivityLocalFilePickerBinding((NestedScrollView) rootView, btnGrantStoragePerm,
+          btnOpenFolderTree, btnOpenGetContentFallback, btnOpenSafMulti, btnRescanLocalAudio,
+          btnSendToCut, btnSendToJoin, btnShareLocalSelected, cardStoragePermBanner,
           chipsLocalFolders, inputSearchLocalMp3, listLocalMp3Files, statLocalPicker,
           toolbarLocalPicker);
     }

@@ -19,9 +19,14 @@ id btn_clear_failed_logs
 id btn_clear_join_queue
 id btn_export_cut
 id btn_export_join
+id btn_grant_storage_perm
+id btn_open_app_storage_settings
 id btn_open_export_logs
+id btn_open_folder_tree
+id btn_open_get_content_fallback
 id btn_open_local_picker_settings
 id btn_open_saf_multi
+id btn_open_saved_folder
 id btn_pick_mp3_cut
 id btn_play_selected
 id btn_preview_cut
@@ -33,6 +38,8 @@ id btn_send_to_cut
 id btn_send_to_join
 id btn_share_app
 id btn_share_diagnostic_log
+id btn_share_local_selected
+id btn_share_multiple_saved
 id btn_share_selected
 id btn_verify_storage_write
 id card_about_app

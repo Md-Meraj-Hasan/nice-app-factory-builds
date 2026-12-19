@@ -6,7 +6,7 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "local_audio_sources")
 data class LocalAudioSource(
     @PrimaryKey(autoGenerate = true)
-    val id: String,
+    val id: Long = 0L,
     val uriString: String,
     val displayName: String,
     val folderName: String,

@@ -27,10 +27,16 @@ public final class ActivitySavedLibraryBinding implements ViewBinding {
   public final MaterialButton btnOpenExportLogs;
 
   @NonNull
+  public final MaterialButton btnOpenSavedFolder;
+
+  @NonNull
   public final MaterialButton btnPlaySelected;
 
   @NonNull
   public final MaterialButton btnRescanStorage;
+
+  @NonNull
+  public final MaterialButton btnShareMultipleSaved;
 
   @NonNull
   public final MaterialButton btnShareSelected;
@@ -48,14 +54,17 @@ public final class ActivitySavedLibraryBinding implements ViewBinding {
   public final MaterialToolbar toolbarLibrary;
 
   private ActivitySavedLibraryBinding(@NonNull NestedScrollView rootView,
-      @NonNull MaterialButton btnOpenExportLogs, @NonNull MaterialButton btnPlaySelected,
-      @NonNull MaterialButton btnRescanStorage, @NonNull MaterialButton btnShareSelected,
+      @NonNull MaterialButton btnOpenExportLogs, @NonNull MaterialButton btnOpenSavedFolder,
+      @NonNull MaterialButton btnPlaySelected, @NonNull MaterialButton btnRescanStorage,
+      @NonNull MaterialButton btnShareMultipleSaved, @NonNull MaterialButton btnShareSelected,
       @NonNull TextInputEditText inputSearchLibrary, @NonNull RecyclerView listSavedMp3s,
       @NonNull TabLayout tabsLibraryCategories, @NonNull MaterialToolbar toolbarLibrary) {
     this.rootView = rootView;
     this.btnOpenExportLogs = btnOpenExportLogs;
+    this.btnOpenSavedFolder = btnOpenSavedFolder;
     this.btnPlaySelected = btnPlaySelected;
     this.btnRescanStorage = btnRescanStorage;
+    this.btnShareMultipleSaved = btnShareMultipleSaved;
     this.btnShareSelected = btnShareSelected;
     this.inputSearchLibrary = inputSearchLibrary;
     this.listSavedMp3s = listSavedMp3s;
@@ -96,6 +105,12 @@ public final class ActivitySavedLibraryBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.btn_open_saved_folder;
+      MaterialButton btnOpenSavedFolder = ViewBindings.findChildViewById(rootView, id);
+      if (btnOpenSavedFolder == null) {
+        break missingId;
+      }
+
       id = R.id.btn_play_selected;
       MaterialButton btnPlaySelected = ViewBindings.findChildViewById(rootView, id);
       if (btnPlaySelected == null) {
@@ -105,6 +120,12 @@ public final class ActivitySavedLibraryBinding implements ViewBinding {
       id = R.id.btn_rescan_storage;
       MaterialButton btnRescanStorage = ViewBindings.findChildViewById(rootView, id);
       if (btnRescanStorage == null) {
+        break missingId;
+      }
+
+      id = R.id.btn_share_multiple_saved;
+      MaterialButton btnShareMultipleSaved = ViewBindings.findChildViewById(rootView, id);
+      if (btnShareMultipleSaved == null) {
         break missingId;
       }
 
@@ -139,8 +160,9 @@ public final class ActivitySavedLibraryBinding implements ViewBinding {
       }
 
       return new ActivitySavedLibraryBinding((NestedScrollView) rootView, btnOpenExportLogs,
-          btnPlaySelected, btnRescanStorage, btnShareSelected, inputSearchLibrary, listSavedMp3s,
-          tabsLibraryCategories, toolbarLibrary);
+          btnOpenSavedFolder, btnPlaySelected, btnRescanStorage, btnShareMultipleSaved,
+          btnShareSelected, inputSearchLibrary, listSavedMp3s, tabsLibraryCategories,
+          toolbarLibrary);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));
