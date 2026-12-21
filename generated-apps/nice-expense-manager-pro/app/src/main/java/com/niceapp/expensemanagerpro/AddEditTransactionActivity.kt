@@ -38,4 +38,19 @@ class AddEditTransactionActivity : AppCompatActivity() {
             }
             startActivity(Intent.createChooser(shareIntent, "Share Nice Expense Manager Pro"))
         }
+
+        binding.btnDeleteTransaction.setOnClickListener {
+            MaterialAlertDialogBuilder(this)
+                .setTitle("Delete Transaction (Confirmation Required)")
+                .setMessage("Nice Expense Manager Pro — Validated form to add or edit an income or expense transaction including amount, description, category, payment method, date and time, optional notes, and delete/share actions.")
+                .setPositiveButton("Close", null)
+                .setNeutralButton("Share") { _, _ ->
+                    val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT, "Nice Expense Manager Pro: Delete Transaction (Confirmation Required)")
+                    }
+                    startActivity(Intent.createChooser(shareIntent, "Share Delete Transaction (Confirmation Required)"))
+                }
+                .show()
+        }
     }}

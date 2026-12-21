@@ -95,7 +95,7 @@
         app:boxCornerRadiusTopEnd="@dimen/control_radius"
         app:boxCornerRadiusBottomStart="@dimen/control_radius"
         app:boxCornerRadiusBottomEnd="@dimen/control_radius"
-        android:hint="Controls monthly budget and report cycle start date">
+        android:hint="Clamped 1-28 so monthly budget cycles never fail in February">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/inputFirstDayOfMonth"

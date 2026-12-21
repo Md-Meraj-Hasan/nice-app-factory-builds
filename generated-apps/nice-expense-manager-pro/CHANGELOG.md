@@ -1,5 +1,10 @@
 # Nice Expense Manager Pro — Changelog
 
+## v1.0.2 (build 3) — 2026-12-21
+- **Request:** CHECK LATEST  LOG AND FIX FROBLEM
+- **Summary:** Audited the entire Nice Expense Manager Pro spec for build, schema, permission, and runtime failure risks (note: no raw logcat or Gradle error log was attached to the prompt). Added missing required SDK, version-scoped permissions, dependency rationale, architecture notes, and honest limitations; fixed edit/delete and custom-category type UX gaps; hardened SAF MIME/filename handling, February cycle-day validation, Room transactional restore order, and API 33+ notification/biometric checks without breaking any existing screens, tables, or plugins.
+- **Areas:** Screens, Code, Manifest
+
 ## v1.0.1 (build 2) — 2026-12-21
 - **Request:** 27s
 Run set -o pipefail

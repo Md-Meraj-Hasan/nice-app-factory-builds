@@ -134,7 +134,7 @@
         app:boxCornerRadiusTopEnd="@dimen/control_radius"
         app:boxCornerRadiusBottomStart="@dimen/control_radius"
         app:boxCornerRadiusBottomEnd="@dimen/control_radius"
-        android:hint="Set overall monthly spending limit">
+        android:hint="Set overall monthly spending limit (must be &gt; 0)">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/inputMonthlyBudgetLimit"
@@ -160,6 +160,26 @@
         android:text="Add or Manage Custom Category"
         android:textAppearance="?attr/textAppearanceBodyLarge"
         android:textSize="15sp" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/chipsCategoryType"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        app:singleSelection="true">
+        <com.google.android.material.chip.Chip
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="Expense" />
+        <com.google.android.material.chip.Chip
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="false"
+            android:text="Income" />
+    </com.google.android.material.chip.ChipGroup>
 
     <com.google.android.material.textfield.TextInputLayout
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
@@ -188,7 +208,7 @@
         app:boxCornerRadiusTopEnd="@dimen/control_radius"
         app:boxCornerRadiusBottomStart="@dimen/control_radius"
         app:boxCornerRadiusBottomEnd="@dimen/control_radius"
-        android:hint="Optional spending limit for this category">
+        android:hint="Optional spending limit for this category (0 for no limit)">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/inputCategoryBudget"

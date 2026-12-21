@@ -47,7 +47,7 @@
         app:boxCornerRadiusTopEnd="@dimen/control_radius"
         app:boxCornerRadiusBottomStart="@dimen/control_radius"
         app:boxCornerRadiusBottomEnd="@dimen/control_radius"
-        android:hint="Enter positive amount greater than 0 (e.g. 500.00)">
+        android:hint="Enter positive finite amount greater than 0 (e.g. 500.00)">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/inputAmount"
@@ -232,6 +232,15 @@
         android:layout_marginTop="12dp"
         android:minHeight="@dimen/touch_target"
         android:text="Share Receipt Summary"
+        app:cornerRadius="@dimen/control_radius" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnDeleteTransaction"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Delete Transaction (Confirmation Required)"
         app:cornerRadius="@dimen/control_radius" />
 
     </LinearLayout>

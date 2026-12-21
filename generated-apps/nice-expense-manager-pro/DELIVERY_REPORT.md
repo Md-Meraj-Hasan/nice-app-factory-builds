@@ -8,16 +8,17 @@
 100% offline-first Room SQLite database for transactions, default/custom categories, monthly/category budgets, and user preferences. Encrypted key material via Android Keystore (SecureStorageHelper.kt). All CSV exports, PDF reports, and backup/restore archives use Android Storage Access Framework (SAF) supporting internal storage and SD cards without MANAGE_EXTERNAL_STORAGE and never silently overwriting existing files.
 
 ## Permissions & Rationale
-- `android.permission.POST_NOTIFICATIONS` (minSdk 33): Dispatch optional local budget threshold notifications when monthly or category spending crosses 80% or 100%.
-- `android.permission.USE_BIOMETRIC` (minSdk 28): Authenticate the user with Android BiometricPrompt when optional Biometric App Lock is enabled.
-- `android.permission.USE_FINGERPRINT` (maxSdk 27): Legacy fingerprint authentication support for optional app lock on Android 7.0 to 8.1 devices.
+- `android.permission.POST_NOTIFICATIONS` (maxSdk 35): Required on Android 13+ to display local 80% warning and 100% exceeded budget alerts; app degrades gracefully with in-app banners if denied.
+- `android.permission.USE_BIOMETRIC` (maxSdk 35): Required only when user enables optional Biometric App Lock; falls back cleanly to device credential or disables lock if no biometric hardware is enrolled.
+- `android.permission.USE_FINGERPRINT` (maxSdk 27): Legacy fallback permission for fingerprint authentication on Android 7.0 to Android 8.1 devices (handled via AndroidX Biometric).
 
 ## Known Limitations (Honest Scope)
-- No cloud sync, bank API integration, or automatic SMS parsing; all financial records stay strictly local and offline.
-- Multi-currency selector (SAR, INR, USD) changes formatting symbols and currency labels without live online exchange-rate conversion.
-- Offline PDF export relies on Android native PdfDocument canvas rendering for structured tabular reports rather than embedded interactive charts or custom font packs.
-- Biometric App Lock requires enrolled device biometrics or screen lock credentials; unsupported devices gracefully skip prompt lock.
-- CI build template fix required outside spec if the Kotlin generator omits import android.net.Uri in MainActivity.kt or types SAF launcher callbacks as kotlin.Any instead of android.net.Uri in ReportsAnalyticsActivity.kt and SettingsBackupActivity.kt.
+- No raw Gradle build log or Logcat stack trace was included in the latest prompt, so fixes address static spec gaps and common Android 14 / AGP 8.5.2 / Room / SAF / Biometric failure points rather than a specific line-numbered stack trace.
+- Income vs Expense and Category charts use lightweight native Material 3 Canvas/progress views rather than a bundled third-party charting SDK like MPAndroidChart.
+- PDF reports are generated with Android native android.graphics.pdf.PdfDocument, which has basic pagination/styling compared to HTML-to-PDF engines and requires explicit page-break checks for large ledgers.
+- No cloud sync, bank API linking, or automatic exchange-rate fetching because the app is strictly offline-first with zero INTERNET permission.
+- Multi-currency selector changes formatting symbols and decimals for display; it does not auto-convert historical transaction amounts across currencies.
+- Biometric App Lock protects in-app visibility only; if exported CSV/PDF/JSON backup files are saved outside private storage via SAF, file encryption depends on user device storage security.
 
 ## Automated Verification Note
 - CI executes `gradle testDebugUnitTest assembleDebug --no-daemon --stacktrace`.
