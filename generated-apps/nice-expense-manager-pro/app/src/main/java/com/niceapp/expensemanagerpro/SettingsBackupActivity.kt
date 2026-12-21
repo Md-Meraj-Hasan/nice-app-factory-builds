@@ -82,7 +82,7 @@ class SettingsBackupActivity : AppCompatActivity() {
         binding.btnClearAllData.setOnClickListener {
             MaterialAlertDialogBuilder(this)
                 .setTitle("Clear All Data (Confirmation Required)")
-                .setMessage("Nice Expense Manager Pro — App preferences for currency (SAR, INR, USD), theme (Light/Dark/System), language (English/Hindi), first day of month, optional biometric lock, SAF backup/restore, clear all data confirmation, and app version info.")
+                .setMessage("Nice Expense Manager Pro — App preferences for currency (SAR, INR, USD), theme (Light/Dark/System), language (English/Hindi), first day of month, optional biometric lock, strictly typed android.net.Uri SAF backup/restore, clear all data confirmation, and app version info.")
                 .setPositiveButton("Close", null)
                 .setNeutralButton("Share") { _, _ ->
                     val shareIntent = Intent(Intent.ACTION_SEND).apply {

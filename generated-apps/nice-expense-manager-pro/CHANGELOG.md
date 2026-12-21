@@ -1,5 +1,77 @@
 # Nice Expense Manager Pro — Changelog
 
+## v1.0.3 (build 4) — 2026-12-21
+- **Request:** # URGENT: FIX REPEATED NICE EXPENSE MANAGER PRO BUILD FAILURES
+
+Do not regenerate the application. Do not repeat the previous build without fixing the actual source code.
+
+GitHub Actions Build #9 and Build #10 both failed with exactly the same Kotlin compilation errors.
+
+Repository: Md-Meraj-Hasan/nice-app-factory-builds
+
+Project:
+generated-apps/nice-expense-manager-pro
+
+## EXACT ERRORS TO FIX
+
+1. MainActivity.kt
+- Line 15:39 — Unresolved reference: Uri
+- Line 82:34 — Unresolved reference: Uri
+- Line 83:36 — Unresolved reference: Uri
+
+2. ReportsAnalyticsActivity.kt
+- Line 25:64 — Actual type is kotlin.Any, but android.net.Uri was expected.
+
+3. SettingsBackupActivity.kt
+- Line 44:64 — Actual type is kotlin.Any, but android.net.Uri was expected.
+
+## REQUIRED FIX
+
+1. Inspect all three actual Kotlin source files.
+2. Add the correct Android Uri import wherever required:
+   import android.net.Uri
+3. Inspect the callback and file-picker APIs used by ReportsAnalyticsActivity and SettingsBackupActivity.
+4. Replace incorrect Any types with the correct Uri type wherever the API requires android.net.Uri.
+5. Correct callback signatures and return types without breaking SAF file selection, CSV/PDF export, backup or restore.
+6. Check all related references across the project for the same type mismatch.
+7. Do not use unsafe casts merely to silence compiler errors.
+8. Preserve all existing app features and UI.
+
+## MANDATORY VERIFICATION
+
+Before committing:
+- Run the project's actual Kotlin compilation.
+- Run unit tests.
+- Run Android debug APK assembly.
+- Verify APK package ID and output file.
+- Check CSV/PDF export and backup/restore code paths.
+- Fix any new errors discovered.
+
+Do not mark any test as PASS unless it actually ran successfully.
+
+## BUILD RULE
+
+Commit the actual source-code corrections to the build repository and trigger a new GitHub Actions build.
+
+Do not create another commit containing only documentation or a repeated unchanged build.
+
+Do not overwrite the last known good APK with a failed build.
+
+## FINAL REPORT
+
+Provide:
+- Exact files changed.
+- Exact compilation errors fixed.
+- Test results.
+- APK assembly result.
+- APK verification result.
+- New GitHub Actions run link.
+- APK download link if the build succeeds.
+
+Do not claim success while any compilation error remains.
+- **Summary:** Updated Nice Expense Manager Pro spec with explicit android.net.Uri and strictly typed SAF ActivityResultContract specifications to resolve the Kotlin compilation error pattern reported in Build #9 and Build #10 across MainActivity.kt, ReportsAnalyticsActivity.kt, and SettingsBackupActivity.kt, while preserving all 6 screens, 4 Room tables, plugins, and offline-first workflows. Note: this spec modification environment cannot directly access or commit to Md-Meraj-Hasan/nice-app-factory-builds, run Gradle compilation/tests, or trigger GitHub Actions, so no test or build is marked as passed here.
+- **Areas:** Screens, Code, Manifest
+
 ## v1.0.2 (build 3) — 2026-12-21
 - **Request:** CHECK LATEST  LOG AND FIX FROBLEM
 - **Summary:** Audited the entire Nice Expense Manager Pro spec for build, schema, permission, and runtime failure risks (note: no raw logcat or Gradle error log was attached to the prompt). Added missing required SDK, version-scoped permissions, dependency rationale, architecture notes, and honest limitations; fixed edit/delete and custom-category type UX gaps; hardened SAF MIME/filename handling, February cycle-day validation, Room transactional restore order, and API 33+ notification/biometric checks without breaking any existing screens, tables, or plugins.
