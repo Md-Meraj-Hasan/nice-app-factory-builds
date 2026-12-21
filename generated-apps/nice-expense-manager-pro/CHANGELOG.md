@@ -1,5 +1,60 @@
 # Nice Expense Manager Pro — Changelog
 
+## v1.0.4 (build 5) — 2026-12-21
+- **Request:** # STOP DOCUMENTATION-ONLY FIXES — ACTUAL SOURCE CODE PATCH REQUIRED
+
+The previous attempt failed because the agent only updated CHANGELOG.md and application specifications. It did not modify the actual Kotlin source files.
+
+Do not repeat that mistake.
+
+Repository: Md-Meraj-Hasan/nice-app-factory-builds
+
+Actual Android project:
+generated-apps/nice-expense-manager-pro
+
+You must work in the actual source-code repository, not a specification-only or documentation-only environment.
+
+### Files that MUST be inspected and modified
+
+1. app/src/main/java/com/niceapp/expensemanagerpro/MainActivity.kt
+2. app/src/main/java/com/niceapp/expensemanagerpro/ReportsAnalyticsActivity.kt
+3. app/src/main/java/com/niceapp/expensemanagerpro/SettingsBackupActivity.kt
+
+### Required corrections
+
+- Fix all unresolved android.net.Uri references.
+- Correct all Activity Result callback types.
+- Replace incorrect Any types with correct Uri types where required.
+- Preserve SAF file picker, CSV/PDF export, backup and restore.
+- Inspect actual source code before making changes.
+
+### STRICT EXECUTION RULES
+
+1. First confirm that you have write access to the actual build repository.
+2. Read the three actual Kotlin source files.
+3. Modify those files directly.
+4. Show the actual source-code diff.
+5. Do not count README, CHANGELOG or specification changes as a code fix.
+6. If actual source-code access is unavailable, STOP. Clearly report the missing access instead of pretending to fix the problem.
+7. Do not create a new APK build until the source changes have been committed.
+8. Run ./gradlew :app:compileDebugKotlin.
+9. Run ./gradlew :app:testDebugUnitTest.
+10. Run ./gradlew :app:assembleDebug.
+11. Verify the APK and upload it only after successful verification.
+
+### FINAL ACCEPTANCE CONDITION
+
+The task is NOT COMPLETE until:
+- Actual Kotlin source files are changed.
+- The five previously reported errors are gone.
+- Kotlin compilation succeeds.
+- Unit tests pass.
+- A new installable APK is generated and verified.
+
+Never report a documentation update as a source-code fix.
+- **Summary:** STOPPED — No source-code repository access in this environment. I cannot access Md-Meraj-Hasan/nice-app-factory-builds, read or patch MainActivity.kt, ReportsAnalyticsActivity.kt, or SettingsBackupActivity.kt, produce a git diff, run Gradle tasks, or build/verify an APK. Existing app spec is preserved unchanged; this is NOT a source-code fix.
+- **Areas:** Screens, Code, Manifest
+
 ## v1.0.3 (build 4) — 2026-12-21
 - **Request:** # URGENT: FIX REPEATED NICE EXPENSE MANAGER PRO BUILD FAILURES
 
