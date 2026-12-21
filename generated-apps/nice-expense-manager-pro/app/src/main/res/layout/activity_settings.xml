@@ -161,7 +161,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="About Nice Expense Manager Pro v1.0.0 — Offline Local Finance Manager"
+                android:text="About Nice Expense Manager Pro v1.0.0 - Offline Local Finance Manager"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 
