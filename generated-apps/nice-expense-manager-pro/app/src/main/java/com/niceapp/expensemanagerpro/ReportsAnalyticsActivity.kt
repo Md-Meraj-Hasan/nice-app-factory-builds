@@ -44,15 +44,15 @@ class ReportsAnalyticsActivity : AppCompatActivity() {
                 Snackbar.make(binding.root, "Selected: ${item.title}", Snackbar.LENGTH_SHORT).show()
             }
         )
-        binding.list_category_analysis.layoutManager = LinearLayoutManager(this)
-        binding.list_category_analysis.adapter = adapter
+        binding.listCategoryAnalysis.layoutManager = LinearLayoutManager(this)
+        binding.listCategoryAnalysis.adapter = adapter
 
         adapter?.submitList(listOf(
             UiRecord(1L, "Nice Expense Manager Pro Entry 1", "Saved locally"),
             UiRecord(2L, "Nice Expense Manager Pro Entry 2", "Saved locally")
         ))
 
-        binding.tabs_report_period.addOnTabSelectedListener(object : com.google.android.material.tabs.TabLayout.OnTabSelectedListener {
+        binding.tabsReportPeriod.addOnTabSelectedListener(object : com.google.android.material.tabs.TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: com.google.android.material.tabs.TabLayout.Tab?) {
                 val label = tab?.text?.toString().orEmpty()
                 adapter?.filter(if (label.equals("All", true)) "" else label)
@@ -61,7 +61,7 @@ class ReportsAnalyticsActivity : AppCompatActivity() {
             override fun onTabReselected(tab: com.google.android.material.tabs.TabLayout.Tab?) {}
         })
 
-        binding.btn_export_csv.setOnClickListener {
+        binding.btnExportCsv.setOnClickListener {
             if (MainActivity.lastSelectedFileUri == null) {
                 Snackbar.make(binding.root, "First pick a source file via SAF.", Snackbar.LENGTH_LONG).show()
             } else {
@@ -69,7 +69,7 @@ class ReportsAnalyticsActivity : AppCompatActivity() {
             }
         }
 
-        binding.btn_export_pdf.setOnClickListener {
+        binding.btnExportPdf.setOnClickListener {
             if (MainActivity.lastSelectedFileUri == null) {
                 Snackbar.make(binding.root, "First pick a source file via SAF.", Snackbar.LENGTH_LONG).show()
             } else {
@@ -77,7 +77,7 @@ class ReportsAnalyticsActivity : AppCompatActivity() {
             }
         }
 
-        binding.btn_share_report.setOnClickListener {
+        binding.btnShareReport.setOnClickListener {
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
                 putExtra(Intent.EXTRA_TEXT, "Nice Expense Manager Pro — Offline-first Native Android personal finance and expense management app built in Kotlin with Material 3, Room local database, real-time balance and budget alerts, custom categories, daily/weekly/monthly/yearly analytics, SAF-based CSV/PDF exports and backup/restore, multi-currency (SAR, INR, USD), EN/HI localization, and Light/Dark themes.")

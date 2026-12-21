@@ -14,7 +14,7 @@
         android:padding="@dimen/space_md">
 
     <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar_transactions"
+        android:id="@+id/toolbarTransactions"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="?attr/colorSurface"
@@ -34,14 +34,14 @@
         android:hint="Search by description, category, payment method, or amount">
 
         <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/input_search_transactions"
+            android:id="@+id/inputSearchTransactions"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:singleLine="true" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.chip.ChipGroup
-        android:id="@+id/chips_filter_type"
+        android:id="@+id/chipsFilterType"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -79,7 +79,7 @@
     </com.google.android.material.chip.ChipGroup>
 
     <com.google.android.material.chip.ChipGroup
-        android:id="@+id/chips_filter_category"
+        android:id="@+id/chipsFilterCategory"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -153,7 +153,7 @@
     </com.google.android.material.chip.ChipGroup>
 
     <com.google.android.material.tabs.TabLayout
-        android:id="@+id/tabs_sort_transactions"
+        android:id="@+id/tabsSortTransactions"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -177,7 +177,7 @@
     </com.google.android.material.tabs.TabLayout>
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/list_all_transactions"
+        android:id="@+id/listAllTransactions"
         android:layout_width="match_parent"
         android:layout_height="260dp"
         android:layout_marginTop="12dp"
@@ -186,7 +186,7 @@
         tools:listitem="@layout/item_record" />
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-        android:id="@+id/fab_add_transaction"
+        android:id="@+id/fabAddTransaction"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="end"

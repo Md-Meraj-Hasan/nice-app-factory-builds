@@ -28,19 +28,19 @@ class TransactionsActivity : AppCompatActivity() {
                 Snackbar.make(binding.root, "Selected: ${item.title}", Snackbar.LENGTH_SHORT).show()
             }
         )
-        binding.list_all_transactions.layoutManager = LinearLayoutManager(this)
-        binding.list_all_transactions.adapter = adapter
+        binding.listAllTransactions.layoutManager = LinearLayoutManager(this)
+        binding.listAllTransactions.adapter = adapter
 
         adapter?.submitList(listOf(
             UiRecord(1L, "Nice Expense Manager Pro Entry 1", "Saved locally"),
             UiRecord(2L, "Nice Expense Manager Pro Entry 2", "Saved locally")
         ))
 
-        binding.input_search_transactions.doOnTextChanged { text, _, _, _ ->
+        binding.inputSearchTransactions.doOnTextChanged { text, _, _, _ ->
             adapter?.filter(text?.toString().orEmpty())
         }
 
-        binding.tabs_sort_transactions.addOnTabSelectedListener(object : com.google.android.material.tabs.TabLayout.OnTabSelectedListener {
+        binding.tabsSortTransactions.addOnTabSelectedListener(object : com.google.android.material.tabs.TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: com.google.android.material.tabs.TabLayout.Tab?) {
                 val label = tab?.text?.toString().orEmpty()
                 adapter?.filter(if (label.equals("All", true)) "" else label)
@@ -49,7 +49,7 @@ class TransactionsActivity : AppCompatActivity() {
             override fun onTabReselected(tab: com.google.android.material.tabs.TabLayout.Tab?) {}
         })
 
-        binding.fab_add_transaction.setOnClickListener {
+        binding.fabAddTransaction.setOnClickListener {
             startActivity(Intent(this, AddEditTransactionActivity::class.java))
         }
     }}

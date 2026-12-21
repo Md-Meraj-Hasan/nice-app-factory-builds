@@ -27,15 +27,15 @@ class BudgetsCategoriesActivity : AppCompatActivity() {
                 Snackbar.make(binding.root, "Selected: ${item.title}", Snackbar.LENGTH_SHORT).show()
             }
         )
-        binding.list_categories_budgets.layoutManager = LinearLayoutManager(this)
-        binding.list_categories_budgets.adapter = adapter
+        binding.listCategoriesBudgets.layoutManager = LinearLayoutManager(this)
+        binding.listCategoriesBudgets.adapter = adapter
 
         adapter?.submitList(listOf(
             UiRecord(1L, "Nice Expense Manager Pro Entry 1", "Saved locally"),
             UiRecord(2L, "Nice Expense Manager Pro Entry 2", "Saved locally")
         ))
 
-        binding.btn_save_monthly_budget.setOnClickListener {
+        binding.btnSaveMonthlyBudget.setOnClickListener {
             val input = android.widget.EditText(this).apply { hint = "Enter title..." }
             MaterialAlertDialogBuilder(this)
                 .setTitle("Save Monthly Budget")
@@ -50,7 +50,7 @@ class BudgetsCategoriesActivity : AppCompatActivity() {
                 .show()
         }
 
-        binding.btn_add_category.setOnClickListener {
+        binding.btnAddCategory.setOnClickListener {
             val input = android.widget.EditText(this).apply { hint = "Enter title..." }
             MaterialAlertDialogBuilder(this)
                 .setTitle("Save Category")

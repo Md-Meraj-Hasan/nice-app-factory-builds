@@ -14,7 +14,7 @@
         android:padding="@dimen/space_md">
 
     <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar_dashboard"
+        android:id="@+id/toolbarDashboard"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="?attr/colorSurface"
@@ -23,7 +23,7 @@
         app:titleTextColor="?attr/colorOnSurface" />
 
     <LinearLayout
-        android:id="@+id/stats_overview_balance"
+        android:id="@+id/statsOverviewBalance"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -126,7 +126,7 @@
     </LinearLayout>
 
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/card_monthly_budget_status"
+        android:id="@+id/cardMonthlyBudgetStatus"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -161,7 +161,7 @@
     </com.google.android.material.card.MaterialCardView>
 
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/card_income_vs_expense_chart"
+        android:id="@+id/cardIncomeVsExpenseChart"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -196,7 +196,7 @@
     </com.google.android.material.card.MaterialCardView>
 
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/card_category_expense_chart"
+        android:id="@+id/cardCategoryExpenseChart"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -231,7 +231,7 @@
     </com.google.android.material.card.MaterialCardView>
 
     <com.google.android.material.chip.ChipGroup
-        android:id="@+id/chips_dashboard_quick_actions"
+        android:id="@+id/chipsDashboardQuickActions"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -263,7 +263,7 @@
     </com.google.android.material.chip.ChipGroup>
 
     <TextView
-        android:id="@+id/txt_recent_transactions_header"
+        android:id="@+id/txtRecentTransactionsHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -272,7 +272,7 @@
         android:textSize="15sp" />
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/list_recent_transactions"
+        android:id="@+id/listRecentTransactions"
         android:layout_width="match_parent"
         android:layout_height="260dp"
         android:layout_marginTop="12dp"
@@ -281,7 +281,7 @@
         tools:listitem="@layout/item_record" />
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-        android:id="@+id/fab_dashboard_add"
+        android:id="@+id/fabDashboardAdd"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="end"

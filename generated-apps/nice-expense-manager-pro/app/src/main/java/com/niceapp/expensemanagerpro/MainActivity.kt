@@ -44,27 +44,27 @@ class MainActivity : AppCompatActivity() {
                 Snackbar.make(binding.root, "Selected: ${item.title}", Snackbar.LENGTH_SHORT).show()
             }
         )
-        binding.list_recent_transactions.layoutManager = LinearLayoutManager(this)
-        binding.list_recent_transactions.adapter = adapter
+        binding.listRecentTransactions.layoutManager = LinearLayoutManager(this)
+        binding.listRecentTransactions.adapter = adapter
 
         adapter?.submitList(listOf(
             UiRecord(1L, "Nice Expense Manager Pro Entry 1", "Saved locally"),
             UiRecord(2L, "Nice Expense Manager Pro Entry 2", "Saved locally")
         ))
 
-        binding.card_monthly_budget_status.setOnClickListener {
+        binding.cardMonthlyBudgetStatus.setOnClickListener {
             startActivity(Intent(this, BudgetsCategoriesActivity::class.java))
         }
 
-        binding.card_income_vs_expense_chart.setOnClickListener {
+        binding.cardIncomeVsExpenseChart.setOnClickListener {
             startActivity(Intent(this, ReportsAnalyticsActivity::class.java))
         }
 
-        binding.card_category_expense_chart.setOnClickListener {
+        binding.cardCategoryExpenseChart.setOnClickListener {
             startActivity(Intent(this, ReportsAnalyticsActivity::class.java))
         }
 
-        binding.fab_dashboard_add.setOnClickListener {
+        binding.fabDashboardAdd.setOnClickListener {
             startActivity(Intent(this, AddEditTransactionActivity::class.java))
         }
 

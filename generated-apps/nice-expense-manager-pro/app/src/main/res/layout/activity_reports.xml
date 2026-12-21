@@ -14,7 +14,7 @@
         android:padding="@dimen/space_md">
 
     <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar_reports"
+        android:id="@+id/toolbarReports"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="?attr/colorSurface"
@@ -23,7 +23,7 @@
         app:titleTextColor="?attr/colorOnSurface" />
 
     <com.google.android.material.tabs.TabLayout
-        android:id="@+id/tabs_report_period"
+        android:id="@+id/tabsReportPeriod"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -47,7 +47,7 @@
     </com.google.android.material.tabs.TabLayout>
 
     <LinearLayout
-        android:id="@+id/stats_report_summary"
+        android:id="@+id/statsReportSummary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -150,7 +150,7 @@
     </LinearLayout>
 
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/card_report_comparison"
+        android:id="@+id/cardReportComparison"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -185,7 +185,7 @@
     </com.google.android.material.card.MaterialCardView>
 
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/card_savings_trend"
+        android:id="@+id/cardSavingsTrend"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -220,7 +220,7 @@
     </com.google.android.material.card.MaterialCardView>
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/list_category_analysis"
+        android:id="@+id/listCategoryAnalysis"
         android:layout_width="match_parent"
         android:layout_height="260dp"
         android:layout_marginTop="12dp"
@@ -229,7 +229,7 @@
         tools:listitem="@layout/item_record" />
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_export_csv"
+        android:id="@+id/btnExportCsv"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -238,7 +238,7 @@
         app:cornerRadius="@dimen/control_radius" />
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_export_pdf"
+        android:id="@+id/btnExportPdf"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -247,7 +247,7 @@
         app:cornerRadius="@dimen/control_radius" />
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_share_report"
+        android:id="@+id/btnShareReport"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"

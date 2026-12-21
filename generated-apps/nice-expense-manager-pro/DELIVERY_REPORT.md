@@ -8,15 +8,16 @@
 100% offline-first Room SQLite database for transactions, default/custom categories, monthly/category budgets, and user preferences. Encrypted key material via Android Keystore (SecureStorageHelper.kt). All CSV exports, PDF reports, and backup/restore archives use Android Storage Access Framework (SAF) supporting internal storage and SD cards without MANAGE_EXTERNAL_STORAGE and never silently overwriting existing files.
 
 ## Permissions & Rationale
-- `android.permission.POST_NOTIFICATIONS` (maxSdk 35): Required on Android 13+ to display local 80% warning and 100% exceeded budget notifications.
-- `android.permission.USE_BIOMETRIC` (maxSdk 35): Required only when the user enables optional Biometric App Lock in Settings.
-- `android.permission.USE_FINGERPRINT` (maxSdk 27): Legacy fallback for optional fingerprint unlock on Android 7.0 to Android 8.1 devices via AndroidX BiometricPrompt.
+- `android.permission.POST_NOTIFICATIONS` (minSdk 33): Dispatch optional local budget threshold notifications when monthly or category spending crosses 80% or 100%.
+- `android.permission.USE_BIOMETRIC` (minSdk 28): Authenticate the user with Android BiometricPrompt when optional Biometric App Lock is enabled.
+- `android.permission.USE_FINGERPRINT` (maxSdk 27): Legacy fingerprint authentication support for optional app lock on Android 7.0 to 8.1 devices.
 
 ## Known Limitations (Honest Scope)
-- The pasted Gradle build log is truncated at org.gradle.workers.internal.AbstractWorker$1.call and omits the root cause compiler/AAPT2/Room error lines above it; share the lines from '> Task :app:... FAILED' through 'Execution failed for task' if the next rebuild still fails.
-- PDF export uses built-in android.graphics.pdf.PdfDocument without bundled third-party vector font packs, so complex Devanagari glyph shaping may vary across older OEM ROMs.
-- Backup archives use versioned local JSON via SAF without cloud sync or automatic background scheduling.
-- No bank SMS parsing, live FX exchange rate conversion, or OCR receipt scanning is bundled; multi-currency changes display formatting cleanly across SAR, INR, and USD.
+- No cloud sync, bank API integration, or automatic SMS parsing; all financial records stay strictly local and offline.
+- Multi-currency selector (SAR, INR, USD) changes formatting symbols and currency labels without live online exchange-rate conversion.
+- Offline PDF export relies on Android native PdfDocument canvas rendering for structured tabular reports rather than embedded interactive charts or custom font packs.
+- Biometric App Lock requires enrolled device biometrics or screen lock credentials; unsupported devices gracefully skip prompt lock.
+- CI build template fix required outside spec if the Kotlin generator omits import android.net.Uri in MainActivity.kt or types SAF launcher callbacks as kotlin.Any instead of android.net.Uri in ReportsAnalyticsActivity.kt and SettingsBackupActivity.kt.
 
 ## Automated Verification Note
 - CI executes `gradle testDebugUnitTest assembleDebug --no-daemon --stacktrace`.

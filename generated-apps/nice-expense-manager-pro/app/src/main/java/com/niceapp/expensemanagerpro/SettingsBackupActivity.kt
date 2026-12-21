@@ -55,19 +55,19 @@ class SettingsBackupActivity : AppCompatActivity() {
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.switch_dark_theme.setOnCheckedChangeListener { _, isChecked ->
+        binding.switchDarkTheme.setOnCheckedChangeListener { _, isChecked ->
             AppCompatDelegate.setDefaultNightMode(
                 if (isChecked) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
             )
         }
 
-        binding.switch_biometric_lock.setOnCheckedChangeListener { _, isChecked ->
+        binding.switchBiometricLock.setOnCheckedChangeListener { _, isChecked ->
             AppCompatDelegate.setDefaultNightMode(
                 if (isChecked) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
             )
         }
 
-        binding.btn_backup_database.setOnClickListener {
+        binding.btnBackupDatabase.setOnClickListener {
             if (MainActivity.lastSelectedFileUri == null) {
                 Snackbar.make(binding.root, "First pick a source file via SAF.", Snackbar.LENGTH_LONG).show()
             } else {
@@ -75,11 +75,11 @@ class SettingsBackupActivity : AppCompatActivity() {
             }
         }
 
-        binding.btn_restore_database.setOnClickListener { openSingleFileLauncher.launch(arrayOf("*/*")) }
+        binding.btnRestoreDatabase.setOnClickListener { openSingleFileLauncher.launch(arrayOf("*/*")) }
 
-        binding.btn_choose_backup_folder.setOnClickListener { openTreeLauncher.launch(null) }
+        binding.btnChooseBackupFolder.setOnClickListener { openTreeLauncher.launch(null) }
 
-        binding.btn_clear_all_data.setOnClickListener {
+        binding.btnClearAllData.setOnClickListener {
             MaterialAlertDialogBuilder(this)
                 .setTitle("Clear All Data (Confirmation Required)")
                 .setMessage("Nice Expense Manager Pro — App preferences for currency (SAR, INR, USD), theme (Light/Dark/System), language (English/Hindi), first day of month, optional biometric lock, SAF backup/restore, clear all data confirmation, and app version info.")

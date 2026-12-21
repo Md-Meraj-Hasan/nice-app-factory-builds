@@ -14,7 +14,7 @@
         android:padding="@dimen/space_md">
 
     <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar_add_transaction"
+        android:id="@+id/toolbarAddTransaction"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="?attr/colorSurface"
@@ -23,7 +23,7 @@
         app:titleTextColor="?attr/colorOnSurface" />
 
     <com.google.android.material.tabs.TabLayout
-        android:id="@+id/tabs_transaction_type"
+        android:id="@+id/tabsTransactionType"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -50,7 +50,7 @@
         android:hint="Enter positive amount greater than 0 (e.g. 500.00)">
 
         <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/input_amount"
+            android:id="@+id/inputAmount"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:singleLine="true" />
@@ -68,14 +68,14 @@
         android:hint="What was this transaction for?">
 
         <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/input_description"
+            android:id="@+id/inputDescription"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:singleLine="true" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.chip.ChipGroup
-        android:id="@+id/chips_select_category"
+        android:id="@+id/chipsSelectCategory"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -143,7 +143,7 @@
     </com.google.android.material.chip.ChipGroup>
 
     <com.google.android.material.chip.ChipGroup
-        android:id="@+id/chips_payment_method"
+        android:id="@+id/chipsPaymentMethod"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -192,7 +192,7 @@
         android:hint="Select transaction date and time">
 
         <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/input_date_time"
+            android:id="@+id/inputDateTime"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:singleLine="true" />
@@ -210,14 +210,14 @@
         android:hint="Reference number or receipt note">
 
         <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/input_notes"
+            android:id="@+id/inputNotes"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:singleLine="true" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_save_transaction"
+        android:id="@+id/btnSaveTransaction"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -226,7 +226,7 @@
         app:cornerRadius="@dimen/control_radius" />
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_share_transaction"
+        android:id="@+id/btnShareTransaction"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
