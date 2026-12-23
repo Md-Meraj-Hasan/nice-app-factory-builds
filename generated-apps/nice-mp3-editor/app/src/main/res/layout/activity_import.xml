@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_md">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar_import"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorSurface"
+        app:title="Import Audio Library"
+        app:titleCentered="false"
+        app:titleTextColor="?attr/colorOnSurface" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        app:boxCornerRadiusTopStart="@dimen/control_radius"
+        app:boxCornerRadiusTopEnd="@dimen/control_radius"
+        app:boxCornerRadiusBottomStart="@dimen/control_radius"
+        app:boxCornerRadiusBottomEnd="@dimen/control_radius"
+        android:hint="Filter scanned audio by name or folder">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/input_import_search"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:singleLine="true" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_mediastore_scan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Scan Device Audio (MediaStore)"
+        app:cornerRadius="@dimen/control_radius" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_saf_single_audio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Pick Single Audio (Internal / SD)"
+        app:cornerRadius="@dimen/control_radius" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_saf_multi_audio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Multi-Select Audio for MP3 Join"
+        app:cornerRadius="@dimen/control_radius" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_saf_browse_folder"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Select Audio Folder (SAF Tree)"
+        app:cornerRadius="@dimen/control_radius" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/chips_import_formats"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        app:singleSelection="true">
+        <com.google.android.material.chip.Chip
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="MP3, WAV, M4A, AAC, FLAC, OGG, OPUS, AMR" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <TextView
+        android:id="@+id/text_import_note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Format support depends on Android device decoders. Originals remain untouched."
+        android:textAppearance="?attr/textAppearanceBodyLarge"
+        android:textSize="15sp" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/list_imported_audio"
+        android:layout_width="match_parent"
+        android:layout_height="260dp"
+        android:layout_marginTop="12dp"
+        android:clipToPadding="false"
+        android:contentDescription="Imported Audio Files"
+        tools:listitem="@layout/item_record" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

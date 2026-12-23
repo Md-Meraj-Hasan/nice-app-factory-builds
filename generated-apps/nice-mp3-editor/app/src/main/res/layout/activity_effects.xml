@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_md">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar_effects"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorSurface"
+        app:title="Effects &amp; Mixing Studio"
+        app:titleCentered="false"
+        app:titleTextColor="?attr/colorOnSurface" />
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabs_effects_sections"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        app:tabMode="scrollable">
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="EQ &amp; Tone, Dynamics, Mixing, Presets" />
+    </com.google.android.material.tabs.TabLayout>
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/chips_effect_types"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        app:singleSelection="true">
+        <com.google.android.material.chip.Chip
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="Equalizer, Bass Boost, Treble, Fade In/Out, Normalize, Reverb, Echo, Noise Gate, Speed, Pitch, Reverse" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        app:boxCornerRadiusTopStart="@dimen/control_radius"
+        app:boxCornerRadiusTopEnd="@dimen/control_radius"
+        app:boxCornerRadiusBottomStart="@dimen/control_radius"
+        app:boxCornerRadiusBottomEnd="@dimen/control_radius"
+        android:hint="Enter preset name to save offline">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/input_preset_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:singleLine="true" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        app:boxCornerRadiusTopStart="@dimen/control_radius"
+        app:boxCornerRadiusTopEnd="@dimen/control_radius"
+        app:boxCornerRadiusBottomStart="@dimen/control_radius"
+        app:boxCornerRadiusBottomEnd="@dimen/control_radius"
+        android:hint="100">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/input_gain_percent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:singleLine="true" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/switch_track_mute"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Mute Selected Track"
+        android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/switch_track_solo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Solo Selected Track"
+        android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_save_effect_preset"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Save Preset to Room DB"
+        app:cornerRadius="@dimen/control_radius" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_effects_preview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Preview Track Audio"
+        app:cornerRadius="@dimen/control_radius" />
+
+    <TextView
+        android:id="@+id/text_effects_limitation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Note: Offline DSP rendering (Noise Reduction, Reverb, Chorus, Pitch Shift, Multi-Track Mixdown) requires bundling native C++/DSP or FFmpeg libraries."
+        android:textAppearance="?attr/textAppearanceBodyLarge"
+        android:textSize="15sp" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/list_effect_presets"
+        android:layout_width="match_parent"
+        android:layout_height="260dp"
+        android:layout_marginTop="12dp"
+        android:clipToPadding="false"
+        android:contentDescription="Saved Effect Presets"
+        tools:listitem="@layout/item_record" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

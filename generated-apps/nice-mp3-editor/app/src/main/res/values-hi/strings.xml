@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">NICE MP3 EDITOR</string>
+    <string name="action_save">सेव करें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_share">शेयर करें</string>
+    <string name="action_settings">सेटिंग्स</string>
+    <string name="dark_mode_label">नाइट मोड / डार्क थीम</string>
+</resources>

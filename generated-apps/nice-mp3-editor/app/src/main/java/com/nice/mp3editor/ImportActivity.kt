@@ -1,0 +1,149 @@
+package com.nice.mp3editor
+
+import android.net.Uri
+import android.os.Bundle
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.widget.doOnTextChanged
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.snackbar.Snackbar
+import com.nice.mp3editor.databinding.ActivityImportBinding
+import com.nice.mp3editor.media.AudioPlaybackHelper
+import com.nice.mp3editor.media.MediaStoreAudioScanner
+import com.nice.mp3editor.permissions.PermissionHelper
+import com.nice.mp3editor.storage.SafStorageManager
+import com.nice.mp3editor.ui.RecordAdapter
+import com.nice.mp3editor.ui.UiRecord
+import java.util.concurrent.Executors
+
+class ImportActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityImportBinding
+    private var adapter: RecordAdapter? = null
+    private val workerExecutor = Executors.newSingleThreadExecutor()
+
+    private val permissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { results ->
+        val denied = results.values.any { !it }
+        if (denied) {
+            Snackbar.make(binding.root, "Permission denied. You can still pick audio via SAF.", Snackbar.LENGTH_LONG).show()
+        } else {
+            loadDeviceAudioFiles()
+        }
+    }
+
+    private val openSingleAudioLauncher = registerForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            SafStorageManager.persistReadPermission(this, uri)
+            MainActivity.lastSelectedFileUri = uri
+            val info = SafStorageManager.readFileInfo(this, uri)
+            val meta = "${info.mimeType} · ${SafStorageManager.formatFileSize(info.sizeBytes)}"
+            if (MainActivity.selectedAudioQueue.none { it.uri == uri }) {
+                MainActivity.selectedAudioQueue.add(SelectedQueueItem(uri, info.displayName, meta))
+            }
+            adapter?.addItem(info.displayName, meta, uri.toString())
+            Snackbar.make(binding.root, "Loaded audio: ${info.displayName}", Snackbar.LENGTH_SHORT).show()
+        }
+    }
+
+    private val openMultipleAudioLauncher = registerForActivityResult(
+        ActivityResultContracts.OpenMultipleDocuments()
+    ) { uris ->
+        uris.forEach { uri ->
+            SafStorageManager.persistReadPermission(this, uri)
+            MainActivity.lastSelectedFileUri = uri
+            val info = SafStorageManager.readFileInfo(this, uri)
+            val meta = SafStorageManager.formatFileSize(info.sizeBytes)
+            if (MainActivity.selectedAudioQueue.none { it.uri == uri }) {
+                MainActivity.selectedAudioQueue.add(SelectedQueueItem(uri, info.displayName, meta))
+            }
+            adapter?.addItem(info.displayName, meta, uri.toString())
+        }
+        if (uris.isNotEmpty()) {
+            Snackbar.make(binding.root, "Added ${uris.size} audio file(s) to queue.", Snackbar.LENGTH_SHORT).show()
+        }
+    }
+
+    private val openTreeLauncher = registerForActivityResult(
+        ActivityResultContracts.OpenDocumentTree()
+    ) { uri ->
+        if (uri != null) {
+            SafStorageManager.persistReadWritePermission(this, uri)
+            MainActivity.lastSelectedFolderUri = uri
+            adapter?.addItem("SAF Folder Granted", uri.toString(), uri.toString())
+            Snackbar.make(binding.root, "Folder access saved across restarts.", Snackbar.LENGTH_SHORT).show()
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityImportBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        adapter = RecordAdapter(
+            onClick = { item ->
+                if (item.uriString.isNotEmpty()) {
+                    val uri = Uri.parse(item.uriString)
+                    MainActivity.lastSelectedFileUri = uri
+                    if (MainActivity.selectedAudioQueue.none { it.uri == uri }) {
+                        MainActivity.selectedAudioQueue.add(SelectedQueueItem(uri, item.title, item.subtitle))
+                    }
+                    Snackbar.make(binding.root, "Selected: ${item.title}", Snackbar.LENGTH_SHORT).show()
+                } else {
+                    Snackbar.make(binding.root, item.title, Snackbar.LENGTH_SHORT).show()
+                }
+            },
+            onLongClick = { item ->
+                Snackbar.make(binding.root, "Selected: ${item.title}", Snackbar.LENGTH_SHORT).show()
+            }
+        )
+        binding.list_imported_audio.layoutManager = LinearLayoutManager(this)
+        binding.list_imported_audio.adapter = adapter
+
+        loadDeviceAudioFiles()
+
+        binding.input_import_search.doOnTextChanged { text, _, _, _ ->
+            adapter?.filter(text?.toString().orEmpty())
+        }
+
+        binding.btn_mediastore_scan.setOnClickListener { loadDeviceAudioFiles() }
+
+        binding.btn_saf_single_audio.setOnClickListener { openSingleAudioLauncher.launch(arrayOf("audio/*")) }
+
+        binding.btn_saf_multi_audio.setOnClickListener { openMultipleAudioLauncher.launch(arrayOf("audio/*")) }
+
+        binding.btn_saf_browse_folder.setOnClickListener { openTreeLauncher.launch(null) }
+
+        val missing = PermissionHelper.missingPermissions(this, arrayOf(*PermissionHelper.audioReadPermissions(), *PermissionHelper.notificationPermissionOrEmpty()))
+        if (missing.isNotEmpty()) {
+            permissionLauncher.launch(missing)
+        }
+    }
+    private fun loadDeviceAudioFiles() {
+        workerExecutor.execute {
+            val files = MediaStoreAudioScanner.scanAudioFiles(this)
+            val rows = files.map { f ->
+                UiRecord(
+                    id = f.id,
+                    title = f.displayName,
+                    subtitle = "${AudioPlaybackHelper.formatDurationMs(f.durationMs)} · ${SafStorageManager.formatFileSize(f.sizeBytes)} · ${f.folderLabel}",
+                    uriString = f.uri.toString()
+                )
+            }
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                adapter?.submitList(rows)
+                if (rows.isEmpty()) {
+                    Snackbar.make(binding.root, "No audio files returned. Grant audio permission or use SAF picker.", Snackbar.LENGTH_LONG).show()
+                }
+            }
+        }
+    }
+    override fun onDestroy() {
+        workerExecutor.shutdownNow()
+        super.onDestroy()
+    }
+}
