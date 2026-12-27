@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">MP3 Editor Studio</string>
+    <string name="action_save">محفوظ کریں</string>
+    <string name="action_cancel">منسوخ کریں</string>
+    <string name="action_share">شیئر کریں</string>
+    <string name="action_settings">ترتیبات</string>
+    <string name="dark_mode_label">نائٹ موڈ / ڈارک تھیم</string>
+</resources>
