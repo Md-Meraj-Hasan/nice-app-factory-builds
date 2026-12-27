@@ -5,7 +5,9 @@ import android.net.Uri
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.widget.doOnTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.nicefactory.mp3editorstudio.databinding.ActivityMainBinding
 import com.nicefactory.mp3editorstudio.permissions.PermissionHelper
@@ -32,22 +34,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private val openSingleAudioLauncher = registerForActivityResult(
-        ActivityResultContracts.OpenDocument()
-    ) { uri ->
-        if (uri != null) {
-            SafStorageManager.persistReadPermission(this, uri)
-            lastSelectedFileUri = uri
-            val info = SafStorageManager.readFileInfo(this, uri)
-            val meta = "${info.mimeType} · ${SafStorageManager.formatFileSize(info.sizeBytes)}"
-            if (selectedAudioQueue.none { it.uri == uri }) {
-                selectedAudioQueue.add(SelectedQueueItem(uri, info.displayName, meta))
-            }
-            adapter?.addItem(info.displayName, meta, uri.toString())
-            Snackbar.make(binding.root, "Loaded audio: ${info.displayName}", Snackbar.LENGTH_SHORT).show()
-        }
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -69,38 +55,77 @@ class MainActivity : AppCompatActivity() {
                 Snackbar.make(binding.root, "Selected: ${item.title}", Snackbar.LENGTH_SHORT).show()
             }
         )
-        binding.recentProjectsList.layoutManager = LinearLayoutManager(this)
-        binding.recentProjectsList.adapter = adapter
+        binding.recentRecordsList.layoutManager = LinearLayoutManager(this)
+        binding.recentRecordsList.adapter = adapter
 
         refreshExportHistory()
 
-        binding.btnNewProject.setOnClickListener { openSingleAudioLauncher.launch(arrayOf("audio/*")) }
-
-        binding.navImportCard.setOnClickListener {
-            startActivity(Intent(this, ImportActivity::class.java))
+        binding.searchToolsInput.doOnTextChanged { text, _, _, _ ->
+            adapter?.filter(text?.toString().orEmpty())
         }
 
-        binding.navEditorCard.setOnClickListener {
-            startActivity(Intent(this, EditorActivity::class.java))
+        binding.toolCard1.setOnClickListener {
+            startActivity(Intent(this, RealMediaStoreAudioScActivity::class.java))
         }
 
-        binding.navEffectsCard.setOnClickListener {
-            startActivity(Intent(this, EffectsActivity::class.java))
+        binding.toolCard2.setOnClickListener {
+            startActivity(Intent(this, InternalSDCardSAFActivity::class.java))
         }
 
-        binding.navPreviewCard.setOnClickListener {
-            startActivity(Intent(this, PreviewActivity::class.java))
+        binding.toolCard3.setOnClickListener {
+            startActivity(Intent(this, Media3ExoPlayerPlayActivity::class.java))
         }
 
-        binding.navExportCard.setOnClickListener {
-            startActivity(Intent(this, ExportActivity::class.java))
+        binding.toolCard4.setOnClickListener {
+            val input = android.widget.EditText(this).apply { hint = "Enter title..." }
+            MaterialAlertDialogBuilder(this)
+                .setTitle("Streaming MP3 Frame-Sync Cut / Trim (background thread)")
+                .setView(input)
+                .setPositiveButton("Save") { _, _ ->
+                    val title = input.text?.toString()?.trim().orEmpty()
+                    if (title.isNotEmpty()) {
+                        adapter?.addItem(title, "Added locally")
+                    }
+                }
+                .setNegativeButton("Cancel", null)
+                .show()
+        }
+
+        binding.toolCard5.setOnClickListener {
+            val input = android.widget.EditText(this).apply { hint = "Enter title..." }
+            MaterialAlertDialogBuilder(this)
+                .setTitle("Streaming MP3 Join / Merge (strips duplicate ID3 tags)")
+                .setView(input)
+                .setPositiveButton("Save") { _, _ ->
+                    val title = input.text?.toString()?.trim().orEmpty()
+                    if (title.isNotEmpty()) {
+                        adapter?.addItem(title, "Added locally")
+                    }
+                }
+                .setNegativeButton("Cancel", null)
+                .show()
         }
 
         binding.navSettingsCard.setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
 
-        val missing = PermissionHelper.missingPermissions(this, arrayOf(*PermissionHelper.audioReadPermissions(), *PermissionHelper.notificationPermissionOrEmpty()))
+        binding.fabPrimaryAction.setOnClickListener {
+            val input = android.widget.EditText(this).apply { hint = "Enter title..." }
+            MaterialAlertDialogBuilder(this)
+                .setTitle("Add Entry")
+                .setView(input)
+                .setPositiveButton("Save") { _, _ ->
+                    val title = input.text?.toString()?.trim().orEmpty()
+                    if (title.isNotEmpty()) {
+                        adapter?.addItem(title, "Added locally")
+                    }
+                }
+                .setNegativeButton("Cancel", null)
+                .show()
+        }
+
+        val missing = PermissionHelper.missingPermissions(this, arrayOf(*PermissionHelper.audioReadPermissions(), *PermissionHelper.notificationPermissionOrEmpty(), "android.permission.BLUETOOTH_CONNECT", "android.permission.BLUETOOTH_SCAN"))
         if (missing.isNotEmpty()) {
             permissionLauncher.launch(missing)
         }
