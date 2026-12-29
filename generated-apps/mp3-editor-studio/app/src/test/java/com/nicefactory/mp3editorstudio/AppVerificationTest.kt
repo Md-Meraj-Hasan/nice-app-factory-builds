@@ -29,7 +29,7 @@ class AppVerificationTest {
 
     @Test
     fun configuredScreensArePresent() {
-        val screenCount = 7
+        val screenCount = 5
         assertTrue("Expected at least one screen", screenCount >= 1)
     }
 
