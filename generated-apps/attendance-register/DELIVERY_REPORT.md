@@ -2,7 +2,7 @@
 
 - **Package:** `com.nicefactory.attendanceregister`
 - **Supported Android Versions:** API 24–35
-- **Sections Generated:** Home, 30s, At Org.gradle.composite., At Org.gradle.internal.c, Settings
+- **Sections Generated:** Home, 24s, At Org.gradle.workers.in, At Org.gradle.workers.in, Settings
 
 ## Storage Strategy
 Room SQLite local database plus Android Storage Access Framework (SAF) helper for optional file imports/exports.

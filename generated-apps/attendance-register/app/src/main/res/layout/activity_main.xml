@@ -46,7 +46,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="14"
+                    android:text="16"
                     android:textAppearance="?attr/textAppearanceTitleMedium"
                     android:textStyle="bold" />
 
@@ -164,7 +164,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="30s"
+                android:text="24s"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 
@@ -199,7 +199,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="at org.gradle.composite.internal.DefaultBuildController$Buil"
+                android:text="at org.gradle.workers.internal.DefaultWorkerServer.execute(D"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 
@@ -234,7 +234,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRec"
+                android:text="at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1."
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 
@@ -269,7 +269,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="at org.gradle.internal.concurrent.AbstractManagedExecutor$1."
+                android:text="at org.gradle.internal.classloader.ClassLoaderUtils.executeI"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 
@@ -304,7 +304,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErro"
+                android:text="at org.gradle.workers.internal.NoIsolationWorkerFactory$1.la"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 

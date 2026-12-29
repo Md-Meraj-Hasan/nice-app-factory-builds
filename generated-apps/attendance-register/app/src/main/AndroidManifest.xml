@@ -19,9 +19,9 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".30sActivity" android:exported="false" />
-        <activity android:name=".AtOrgGradleCompositeActivity" android:exported="false" />
-        <activity android:name=".AtOrgGradleInternalCActivity" android:exported="false" />
+        <activity android:name=".24sActivity" android:exported="false" />
+        <activity android:name=".AtOrgGradleWorkersInActivity" android:exported="false" />
+        <activity android:name=".AtOrgGradleWorkersInActivity4" android:exported="false" />
         <activity android:name=".SettingsActivity" android:exported="false" />
     </application>
 </manifest>

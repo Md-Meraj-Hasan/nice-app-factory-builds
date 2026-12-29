@@ -48,11 +48,11 @@ class MainActivity : AppCompatActivity() {
         binding.recentRecordsList.adapter = adapter
 
         adapter?.submitList(listOf(
-            UiRecord(1L, "30s", "Saved locally"),
-            UiRecord(2L, "at org.gradle.composite.internal.DefaultBuildController$Buil", "Saved locally"),
-            UiRecord(3L, "at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRec", "Saved locally"),
-            UiRecord(4L, "at org.gradle.internal.concurrent.AbstractManagedExecutor$1.", "Saved locally"),
-            UiRecord(5L, "Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErro", "Saved locally")
+            UiRecord(1L, "24s", "Saved locally"),
+            UiRecord(2L, "at org.gradle.workers.internal.DefaultWorkerServer.execute(D", "Saved locally"),
+            UiRecord(3L, "at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.", "Saved locally"),
+            UiRecord(4L, "at org.gradle.internal.classloader.ClassLoaderUtils.executeI", "Saved locally"),
+            UiRecord(5L, "at org.gradle.workers.internal.NoIsolationWorkerFactory$1.la", "Saved locally")
         ))
 
         binding.searchToolsInput.doOnTextChanged { text, _, _, _ ->
@@ -60,21 +60,21 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.toolCard1.setOnClickListener {
-            startActivity(Intent(this, 30sActivity::class.java))
+            startActivity(Intent(this, 24sActivity::class.java))
         }
 
         binding.toolCard2.setOnClickListener {
-            startActivity(Intent(this, AtOrgGradleCompositeActivity::class.java))
+            startActivity(Intent(this, AtOrgGradleWorkersInActivity4::class.java))
         }
 
         binding.toolCard3.setOnClickListener {
-            startActivity(Intent(this, AtOrgGradleInternalCActivity::class.java))
+            startActivity(Intent(this, AtOrgGradleWorkersInActivity4::class.java))
         }
 
         binding.toolCard4.setOnClickListener {
             val input = android.widget.EditText(this).apply { hint = "Enter title..." }
             MaterialAlertDialogBuilder(this)
-                .setTitle("at org.gradle.internal.concurrent.AbstractManagedExecutor$1.")
+                .setTitle("at org.gradle.internal.classloader.ClassLoaderUtils.executeI")
                 .setView(input)
                 .setPositiveButton("Save") { _, _ ->
                     val title = input.text?.toString()?.trim().orEmpty()
@@ -89,7 +89,7 @@ class MainActivity : AppCompatActivity() {
         binding.toolCard5.setOnClickListener {
             val input = android.widget.EditText(this).apply { hint = "Enter title..." }
             MaterialAlertDialogBuilder(this)
-                .setTitle("Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErro")
+                .setTitle("at org.gradle.workers.internal.NoIsolationWorkerFactory$1.la")
                 .setView(input)
                 .setPositiveButton("Save") { _, _ ->
                     val title = input.text?.toString()?.trim().orEmpty()

@@ -25,7 +25,7 @@ class SettingsActivity : AppCompatActivity() {
         binding.btnShareApp.setOnClickListener {
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
-                putExtra(Intent.EXTRA_TEXT, "Attendance Register — Offline-first native Android app built with 14 requested tool(s) and clean section navigation.")
+                putExtra(Intent.EXTRA_TEXT, "Attendance Register — Offline-first native Android app built with 16 requested tool(s) and clean section navigation.")
             }
             startActivity(Intent.createChooser(shareIntent, "Share Attendance Register"))
         }
