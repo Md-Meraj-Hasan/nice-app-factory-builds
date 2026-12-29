@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
 
     <application
         android:allowBackup="true"
@@ -17,9 +19,9 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".ImportActivity" android:exported="false" />
-        <activity android:name=".InspectorActivity" android:exported="false" />
-        <activity android:name=".HistoryActivity" android:exported="false" />
+        <activity android:name=".SAFLogFileImporterActivity" android:exported="false" />
+        <activity android:name=".ManualErrorLogRunActivity" android:exported="false" />
+        <activity android:name=".OfflineErrorAndWarninActivity" android:exported="false" />
         <activity android:name=".SettingsActivity" android:exported="false" />
     </application>
 </manifest>

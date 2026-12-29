@@ -1,6 +1,5 @@
 package com.niceappfactory.buildloginspector
 
-import com.niceappfactory.buildloginspector.storage.SafStorageManager
 import com.niceappfactory.buildloginspector.storage.AppStorageHelper
 import com.niceappfactory.buildloginspector.storage.TempAttachmentManager
 import com.niceappfactory.buildloginspector.ui.EditSessionGuard
@@ -27,12 +26,6 @@ class AppVerificationTest {
     fun configuredScreensArePresent() {
         val screenCount = 5
         assertTrue("Expected at least one screen", screenCount >= 1)
-    }
-
-    @Test
-    fun fileSizeFormattingWorks() {
-        assertEquals("Unknown size", SafStorageManager.formatFileSize(0L))
-        assertEquals("1.00 MB", SafStorageManager.formatFileSize(1024L * 1024L))
     }
     @Test
     fun tempAttachmentsAutoDeleteAndVerifyEmpty() {

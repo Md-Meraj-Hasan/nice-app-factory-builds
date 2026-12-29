@@ -4,19 +4,16 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import com.niceappfactory.buildloginspector.data.entity.BuildRun
-import com.niceappfactory.buildloginspector.data.entity.LogDiagnostic
-import com.niceappfactory.buildloginspector.data.dao.BuildRunDao
-import com.niceappfactory.buildloginspector.data.dao.LogDiagnosticDao
+import com.niceappfactory.buildloginspector.data.entity.AnalyzeTheAttachedRecord
+import com.niceappfactory.buildloginspector.data.dao.AnalyzeTheAttachedRecordDao
 
 @Database(
-    entities = [BuildRun::class, LogDiagnostic::class],
+    entities = [AnalyzeTheAttachedRecord::class],
     version = 1,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
-    abstract fun buildRunDao(): BuildRunDao
-    abstract fun logDiagnosticDao(): LogDiagnosticDao
+    abstract fun analyzeTheAttachedRecordDao(): AnalyzeTheAttachedRecordDao
 
     companion object {
         @Volatile
