@@ -4,16 +4,16 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import com.nicefactory.mp3editorstudio.data.entity.NoteEntry
-import com.nicefactory.mp3editorstudio.data.dao.NoteEntryDao
+import com.nicefactory.mp3editorstudio.data.entity.AudioJobRecord
+import com.nicefactory.mp3editorstudio.data.dao.AudioJobRecordDao
 
 @Database(
-    entities = [NoteEntry::class],
+    entities = [AudioJobRecord::class],
     version = 1,
-    exportSchema = true
+    exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
-    abstract fun noteEntryDao(): NoteEntryDao
+    abstract fun audioJobRecordDao(): AudioJobRecordDao
 
     companion object {
         @Volatile
