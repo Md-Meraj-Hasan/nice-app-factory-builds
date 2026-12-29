@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.snackbar.Snackbar
 import com.nicefactory.mp3editorstudio.databinding.ActivityEffectsBinding
+import com.nicefactory.mp3editorstudio.storage.LocalHistoryStore
 import com.nicefactory.mp3editorstudio.storage.SafStorageManager
 import com.nicefactory.mp3editorstudio.ui.RecordAdapter
 import com.nicefactory.mp3editorstudio.ui.UiRecord
