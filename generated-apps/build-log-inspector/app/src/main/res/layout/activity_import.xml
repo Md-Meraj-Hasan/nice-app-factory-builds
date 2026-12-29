@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_md">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar_import"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorSurface"
+        app:title="Import Build Log"
+        app:titleCentered="false"
+        app:titleTextColor="?attr/colorOnSurface" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_import_guide"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:cardCornerRadius="@dimen/card_radius"
+        app:cardElevation="0dp"
+        app:strokeColor="?attr/colorOutlineVariant"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_md">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Copy the failing step log from GitHub Actions or select a downloaded log file using the system document picker."
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Tap to open details"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_import_saf_file"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Pick Log File (SAF)"
+        app:cornerRadius="@dimen/control_radius" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        app:boxCornerRadiusTopStart="@dimen/control_radius"
+        app:boxCornerRadiusTopEnd="@dimen/control_radius"
+        app:boxCornerRadiusBottomStart="@dimen/control_radius"
+        app:boxCornerRadiusBottomEnd="@dimen/control_radius"
+        android:hint="Example: CI Run 52542131016">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/input_import_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:singleLine="true" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        app:boxCornerRadiusTopStart="@dimen/control_radius"
+        app:boxCornerRadiusTopEnd="@dimen/control_radius"
+        app:boxCornerRadiusBottomStart="@dimen/control_radius"
+        app:boxCornerRadiusBottomEnd="@dimen/control_radius"
+        android:hint="Paste GitHub Actions URL for reference">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/input_import_url"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:singleLine="true" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        app:boxCornerRadiusTopStart="@dimen/control_radius"
+        app:boxCornerRadiusTopEnd="@dimen/control_radius"
+        app:boxCornerRadiusBottomStart="@dimen/control_radius"
+        app:boxCornerRadiusBottomEnd="@dimen/control_radius"
+        android:hint="Paste Gradle, Kotlin, or AAPT error lines here">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/input_import_log_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:singleLine="true" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_import_save_run"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="@dimen/touch_target"
+        android:text="Analyze and Save Run"
+        app:cornerRadius="@dimen/control_radius" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
