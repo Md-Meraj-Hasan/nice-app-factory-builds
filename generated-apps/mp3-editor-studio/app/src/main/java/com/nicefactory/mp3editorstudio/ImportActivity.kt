@@ -1,7 +1,6 @@
 package com.nicefactory.mp3editorstudio
 
 import android.net.Uri
-import android.content.Intent
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -21,8 +20,6 @@ class ImportActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityImportBinding
     private var adapter: RecordAdapter? = null
-    private var selectedUri: Uri? = null
-    private var audioHelper: AudioPlaybackHelper? = null
     private val workerExecutor = Executors.newSingleThreadExecutor()
 
     private val permissionLauncher = registerForActivityResult(
@@ -43,7 +40,6 @@ class ImportActivity : AppCompatActivity() {
             SafStorageManager.persistReadPermission(this, uri)
             MainActivity.lastSelectedFileUri = uri
             MainActivity.lastOriginalAudioUri = uri
-            selectedUri = uri
             val info = SafStorageManager.readFileInfo(this, uri)
             val meta = "${info.mimeType} · ${SafStorageManager.formatFileSize(info.sizeBytes)}"
             if (MainActivity.selectedAudioQueue.none { it.uri == uri }) {
@@ -68,8 +64,7 @@ class ImportActivity : AppCompatActivity() {
             adapter?.addItem(info.displayName, meta, uri.toString())
         }
         if (uris.isNotEmpty()) {
-            selectedUri = uris.last()
-            Snackbar.make(binding.root, "Added ${uris.size} audio file(s). Last file selected.", Snackbar.LENGTH_SHORT).show()
+            Snackbar.make(binding.root, "Added ${uris.size} audio file(s) to queue.", Snackbar.LENGTH_SHORT).show()
         }
     }
 
@@ -88,8 +83,6 @@ class ImportActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityImportBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        audioHelper = AudioPlaybackHelper(this)
-        selectedUri = MainActivity.lastSelectedFileUri
 
         adapter = RecordAdapter(
             onClick = { item ->
@@ -97,7 +90,6 @@ class ImportActivity : AppCompatActivity() {
                     val uri = Uri.parse(item.uriString)
                     MainActivity.lastSelectedFileUri = uri
                     MainActivity.lastOriginalAudioUri = uri
-                    selectedUri = uri
                     if (MainActivity.selectedAudioQueue.none { it.uri == uri }) {
                         MainActivity.selectedAudioQueue.add(SelectedQueueItem(uri, item.title, item.subtitle))
                     }
@@ -117,27 +109,6 @@ class ImportActivity : AppCompatActivity() {
 
         binding.searchAudioInput.doOnTextChanged { text, _, _, _ ->
             adapter?.filter(text?.toString().orEmpty())
-        }
-
-        binding.btnPlaySelectedAudio.setOnClickListener {
-            val uri = selectedUri ?: MainActivity.lastSelectedFileUri
-            if (uri == null) {
-                Snackbar.make(binding.root, "Select an audio file first.", Snackbar.LENGTH_LONG).show()
-            } else {
-                MainActivity.lastSelectedFileUri = uri
-                audioHelper?.playUri(uri)
-                Snackbar.make(binding.root, "Playing selected audio.", Snackbar.LENGTH_SHORT).show()
-            }
-        }
-
-        binding.btnEditSelectedAudio.setOnClickListener {
-            val uri = selectedUri ?: MainActivity.lastSelectedFileUri
-            if (uri == null) {
-                Snackbar.make(binding.root, "Select an audio file first.", Snackbar.LENGTH_LONG).show()
-            } else {
-                MainActivity.lastSelectedFileUri = uri
-                startActivity(Intent(this, EditorActivity::class.java))
-            }
         }
 
         binding.btnPickSingleAudio.setOnClickListener { openSingleAudioLauncher.launch(arrayOf("audio/*")) }
@@ -174,8 +145,6 @@ class ImportActivity : AppCompatActivity() {
         }
     }
     override fun onDestroy() {
-        audioHelper?.release()
-        audioHelper = null
         workerExecutor.shutdownNow()
         super.onDestroy()
     }

@@ -23,6 +23,17 @@ Section-wise Android Audio Editor with real MediaStore audio scanning, Media3 pl
 - Day/Night theme and responsive Material 3 layouts
 - Repo:  https://github.com/Md-Meraj-Hasan/nice-app-factory-builds/actions/runs/52553394812#artifacts
 - Isko Kotlin MP3 Editor Studio mein update karo — blank/diagnostics cards hata kar real WaveformView, Media3 SeekBar + live timer + volume slider, working Effects presets (save to SharedPreferences/history, copy launcher nahi), aur frame-sync MP3 Cut/Join wire karo.
+- # FIX AND COMPLETE MP3 EDITOR STUDIO – FULL FUNCTIONALITY REPAIR
+- You must deeply inspect and repair the existing MP3 Editor Studio Android project.
+- *IMPORTANT: File import is currently working, but after importing an audio file, editing, cutting, playing, joining and other editor functions are not working properly. Fix the actual implementation, not just the UI.**
+- Do not create a new dummy application. Repair the existing project while preserving its current architecture, design, features and working components.
+- ## 1. AUDIO IMPORT AND FILE MANAGEMENT
+- Support Android Storage Access Framework (SAF).
+- Allow importing MP3, WAV, M4A, AAC, OGG and FLAC where supported by the processing engine.
+- Support single-file and multiple-file selection.
+- Show filename, format, duration, file size and audio information.
+- Maintain selected audio URI correctly across Import, Editor and Player screens.
+- Preserve URI read permissions.
 
 ## Enabled Plugins
 - **Media3 ExoPlayer & Audio Session** (Apache-2.0)
