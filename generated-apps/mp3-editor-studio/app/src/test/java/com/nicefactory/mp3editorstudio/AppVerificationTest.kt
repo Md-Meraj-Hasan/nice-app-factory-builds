@@ -12,6 +12,7 @@ import com.nicefactory.mp3editorstudio.ui.ThemeContrastHelper
 import com.nicefactory.mp3editorstudio.ui.UndoRedoHistory
 import java.nio.file.Files
 import com.nicefactory.mp3editorstudio.media.WaveformExtractor
+import com.nicefactory.mp3editorstudio.game.GameEngineView
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -29,7 +30,7 @@ class AppVerificationTest {
 
     @Test
     fun configuredScreensArePresent() {
-        val screenCount = 7
+        val screenCount = 5
         assertTrue("Expected at least one screen", screenCount >= 1)
     }
 
@@ -197,5 +198,11 @@ class AppVerificationTest {
         assertEquals(4, peaks.size)
         assertTrue(peaks.all { it in 0f..1f })
         assertTrue(peaks.maxOrNull() ?: 0f >= 0.99f)
+    }
+
+    @Test
+    fun gameAabbCollisionDetectsOverlap() {
+        assertTrue(GameEngineView.checkAabbOverlap(0f, 0f, 50f, 50f, 25f, 25f, 50f, 50f))
+        assertFalse(GameEngineView.checkAabbOverlap(0f, 0f, 20f, 20f, 30f, 30f, 20f, 20f))
     }
 }

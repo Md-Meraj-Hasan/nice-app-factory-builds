@@ -9,6 +9,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.nicefactory.mp3editorstudio.databinding.ActivityRealMediastoreAudioScBinding
 import com.nicefactory.mp3editorstudio.media.AudioPlaybackHelper
 import com.nicefactory.mp3editorstudio.media.MediaStoreAudioScanner
+import com.nicefactory.mp3editorstudio.storage.LocalHistoryStore
 import com.nicefactory.mp3editorstudio.storage.SafStorageManager
 import com.nicefactory.mp3editorstudio.ui.RecordAdapter
 import com.nicefactory.mp3editorstudio.ui.UiRecord
