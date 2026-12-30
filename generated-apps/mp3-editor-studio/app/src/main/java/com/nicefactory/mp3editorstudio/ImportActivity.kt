@@ -68,7 +68,8 @@ class ImportActivity : AppCompatActivity() {
             adapter?.addItem(info.displayName, meta, uri.toString())
         }
         if (uris.isNotEmpty()) {
-            Snackbar.make(binding.root, "Added ${uris.size} audio file(s) to queue.", Snackbar.LENGTH_SHORT).show()
+            selectedUri = uris.last()
+            Snackbar.make(binding.root, "Added ${uris.size} audio file(s). Last file selected.", Snackbar.LENGTH_SHORT).show()
         }
     }
 
