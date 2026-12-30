@@ -45,7 +45,9 @@ class MainActivity : AppCompatActivity() {
                 selectedAudioQueue.add(SelectedQueueItem(uri, info.displayName, meta))
             }
             adapter?.addItem(info.displayName, meta, uri.toString())
-            Snackbar.make(binding.root, "Loaded audio: ${info.displayName}", Snackbar.LENGTH_SHORT).show()
+            Snackbar.make(binding.root, "Loaded audio: ${info.displayName}", Snackbar.LENGTH_LONG)
+                .setAction("Edit") { startActivity(Intent(this, EditorActivity::class.java)) }
+                .show()
         }
     }
 
