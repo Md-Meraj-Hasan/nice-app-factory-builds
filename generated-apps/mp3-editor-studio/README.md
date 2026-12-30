@@ -14,26 +14,15 @@ Section-wise Android Audio Editor with real MediaStore audio scanning, Media3 pl
 - Version-scoped runtime permission helper (`PermissionHelper.kt`)
 
 ## Requested Scope
-- 7 clean sections: Home, Import, Editor, Effects, Preview, Export, Settings
+- 7 clean sections: Home, Editor, Preview, Import, Effects, Export, Settings
+- Real PCM WaveformView wired into Editor & Preview with trim-range highlight and tap-to-seek
+- Real SeekBar, live MM:SS timer, volume slider, and Original vs Edited comparison in Preview
 - Real device audio listing via MediaStore.Audio.Media (no hardcoded sample tracks)
 - Pure-Kotlin streaming MPEG Layer III Cut & Join via Mp3FrameProcessor.kt
-- Preview selected start/end range via Media3 ExoPlayer before cutting
-- Multi-file SAF import and background merging with ID3v2/ID3v1 stripping
-- Real persistent export history via LocalHistoryStore.kt (no fake exports)
+- Saved volume gain & effect preset history via SharedPreferences + LocalHistoryStore.kt
 - Day/Night theme and responsive Material 3 layouts
-- Ek production-grade, 100% offline Native Kotlin MP3 Cutter & Joiner Android APK banao (no WebView, no dummy files/history).
-- Screens (7 alag clean sections):
-- Home: sirf clean quick cards (Pick MP3, Multi-Select Join, Scan Device Audio, Recent Saved History, Settings).
-- Import: Android SAF se single MP3 pick (saf_open_single_audio), multiple MP3 pick join ke liye (saf_open_multiple_audio), folder select (saf_open_tree), aur fast MediaStore scan (mediastore_scan) with version-scoped READ_MEDIA_AUDIO / READ_EXTERNAL_STORAGE (maxSdkVersion 32). Original files ko kabhi modify/delete na kare.
-- Editor (Cut & Join): accurate Start/End time (ms/sec) selection, trim slider, waveform/duration readout, multiple tracks reorder/remove list, real streaming MP3 frame-sync Cut (mp3_cut_export) aur Join (mp3_join_export) without crashing on large files.
-- Preview: Media3 ExoPlayer se full Play/Pause/Stop/Seek (audio_play, audio_pause, audio_stop) aur sirf selected range preview (audio_preview_range) with notification playback controls.
-- Export / Save: Android SAF Create Document (saf_create_audio) se user ki chosen local storage folder me save kare, atomic temp file write use kare, aur export ke baad file verify + Play Again/Share option de.
-- History: Room SQLite database (Long autoGenerate primary key) me real exported files ki history save kare (delete/open/share support).
-- Settings: Day/Night theme switch, WCAG high-contrast colors, aur default export quality/naming note.
-- Technical & Safety Rules:
-- Kotlin + Material 3 XML + ViewBinding (all binding references in strict camelCase).
-- compileSdk 35, targetSdk 35, minSdk 24, >=48dp touch targets, low-RAM safe background coroutine/worker processing, edit-session guard & predictive Back.
-- Google Play Protect safe (no REQUEST_INSTALL_PACKAGES, no MANAGE_EXTERNAL_STORAGE, no dynamic dex loading).
+- Repo:  https://github.com/Md-Meraj-Hasan/nice-app-factory-builds/actions/runs/52553394812#artifacts
+- Isko Kotlin MP3 Editor Studio mein update karo — blank/diagnostics cards hata kar real WaveformView, Media3 SeekBar + live timer + volume slider, working Effects presets (save to SharedPreferences/history, copy launcher nahi), aur frame-sync MP3 Cut/Join wire karo.
 
 ## Enabled Plugins
 - **Media3 ExoPlayer & Audio Session** (Apache-2.0)

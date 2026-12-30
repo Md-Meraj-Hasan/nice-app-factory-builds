@@ -38,6 +38,7 @@ class MainActivity : AppCompatActivity() {
         if (uri != null) {
             SafStorageManager.persistReadPermission(this, uri)
             lastSelectedFileUri = uri
+            lastOriginalAudioUri = uri
             val info = SafStorageManager.readFileInfo(this, uri)
             val meta = "${info.mimeType} · ${SafStorageManager.formatFileSize(info.sizeBytes)}"
             if (selectedAudioQueue.none { it.uri == uri }) {
@@ -76,20 +77,20 @@ class MainActivity : AppCompatActivity() {
 
         binding.btnNewProject.setOnClickListener { openSingleAudioLauncher.launch(arrayOf("audio/*")) }
 
-        binding.navImportCard.setOnClickListener {
-            startActivity(Intent(this, ImportActivity::class.java))
-        }
-
         binding.navEditorCard.setOnClickListener {
             startActivity(Intent(this, EditorActivity::class.java))
         }
 
-        binding.navEffectsCard.setOnClickListener {
-            startActivity(Intent(this, EffectsActivity::class.java))
-        }
-
         binding.navPreviewCard.setOnClickListener {
             startActivity(Intent(this, PreviewActivity::class.java))
+        }
+
+        binding.navImportCard.setOnClickListener {
+            startActivity(Intent(this, ImportActivity::class.java))
+        }
+
+        binding.navEffectsCard.setOnClickListener {
+            startActivity(Intent(this, EffectsActivity::class.java))
         }
 
         binding.navExportCard.setOnClickListener {
@@ -106,9 +107,9 @@ class MainActivity : AppCompatActivity() {
         }
     }
     private fun refreshExportHistory() {
-        val rows = LocalHistoryStore.getAll(this).map { h ->
-            UiRecord(h.id, h.title, h.operation, h.uriString)
-        }
+        val rows = LocalHistoryStore.getAll(this)
+            .filter { !it.operation.startsWith("Effect") }
+            .map { h -> UiRecord(h.id, h.title, h.operation, h.uriString) }
         adapter?.submitList(rows)
     }
     override fun onResume() {
@@ -123,6 +124,8 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         var lastSelectedFileUri: Uri? = null
+        var lastOriginalAudioUri: Uri? = null
+        var lastExportedAudioUri: Uri? = null
         var lastSelectedFolderUri: Uri? = null
         val selectedAudioQueue = mutableListOf<SelectedQueueItem>()
     }

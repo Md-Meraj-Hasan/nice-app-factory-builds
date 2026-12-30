@@ -15,8 +15,7 @@ Uses Android Storage Access Framework (OpenDocument, OpenMultipleDocuments, Open
 - `android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK` (minSdk 34): Required on Android 14+ for Media3 PlaybackService.
 
 ## Known Limitations (Honest Scope)
-- Mp3FrameProcessor handles lossless frame-sync cutting & joining for MP3 files only — WAV/M4A/AAC transcoding, fade-in/out DSP rendering, and bitrate re-encoding require adding Media3 Transformer or FFmpegKit.
-- Real-time zoomed PCM waveform visualization requires a native amplitude decoder hooked to waveformCanvasSlot.
+- Mp3FrameProcessor handles lossless frame-sync cutting & joining for MP3 files only — WAV/M4A/AAC transcoding, DSP fade-in/out rendering, volume boost above 100%, and bitrate re-encoding require adding Media3 Transformer or FFmpegKit.
 - Physical SD card writes, background notification controls, and real 500 MB+ device latency MUST be verified on an actual Android phone before production release.
 
 ## Automated Verification Note

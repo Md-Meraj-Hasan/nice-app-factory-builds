@@ -39,6 +39,7 @@ class ImportActivity : AppCompatActivity() {
         if (uri != null) {
             SafStorageManager.persistReadPermission(this, uri)
             MainActivity.lastSelectedFileUri = uri
+            MainActivity.lastOriginalAudioUri = uri
             val info = SafStorageManager.readFileInfo(this, uri)
             val meta = "${info.mimeType} · ${SafStorageManager.formatFileSize(info.sizeBytes)}"
             if (MainActivity.selectedAudioQueue.none { it.uri == uri }) {
@@ -88,6 +89,7 @@ class ImportActivity : AppCompatActivity() {
                 if (item.uriString.isNotEmpty()) {
                     val uri = Uri.parse(item.uriString)
                     MainActivity.lastSelectedFileUri = uri
+                    MainActivity.lastOriginalAudioUri = uri
                     if (MainActivity.selectedAudioQueue.none { it.uri == uri }) {
                         MainActivity.selectedAudioQueue.add(SelectedQueueItem(uri, item.title, item.subtitle))
                     }

@@ -1,14 +1,19 @@
 package com.nicefactory.mp3editorstudio
 
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.widget.doOnTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.snackbar.Snackbar
 import com.nicefactory.mp3editorstudio.databinding.ActivityEditorBinding
 import com.nicefactory.mp3editorstudio.media.AudioPlaybackHelper
 import com.nicefactory.mp3editorstudio.media.Mp3FrameProcessor
+import com.nicefactory.mp3editorstudio.media.WaveformExtractor
 import com.nicefactory.mp3editorstudio.storage.LocalHistoryStore
 import com.nicefactory.mp3editorstudio.storage.SafStorageManager
 import com.nicefactory.mp3editorstudio.ui.RecordAdapter
@@ -20,6 +25,20 @@ class EditorActivity : AppCompatActivity() {
     private lateinit var binding: ActivityEditorBinding
     private var adapter: RecordAdapter? = null
     private var audioHelper: AudioPlaybackHelper? = null
+    private var lastWaveformUri: Uri? = null
+    private val playheadHandler = Handler(Looper.getMainLooper())
+    private val playheadRunnable = object : Runnable {
+        override fun run() {
+            val helper = audioHelper ?: return
+            val pos = helper.currentPositionMs()
+            val dur = helper.durationMs()
+            binding.waveformCanvasSlot.setPositionMs(pos)
+            
+            if (helper.isPlaying()) {
+                playheadHandler.postDelayed(this, 200L)
+            }
+        }
+    }
     private val workerExecutor = Executors.newSingleThreadExecutor()
 
     private val openMultipleAudioLauncher = registerForActivityResult(
@@ -34,6 +53,10 @@ class EditorActivity : AppCompatActivity() {
                 MainActivity.selectedAudioQueue.add(SelectedQueueItem(uri, info.displayName, meta))
             }
             adapter?.addItem(info.displayName, meta, uri.toString())
+        }
+        if (uris.isNotEmpty()) {
+            lastWaveformUri = null
+            loadWaveformIfReady()
         }
         if (uris.isNotEmpty()) {
             Snackbar.make(binding.root, "Added ${uris.size} audio file(s) to queue.", Snackbar.LENGTH_SHORT).show()
@@ -63,6 +86,9 @@ class EditorActivity : AppCompatActivity() {
                         return@onSuccess
                     }
                     MainActivity.lastSelectedFileUri = targetUri
+                    MainActivity.lastExportedAudioUri = targetUri
+                    lastWaveformUri = null
+                    loadWaveformIfReady()
                     LocalHistoryStore.record(
                         this,
                         outInfo.displayName,
@@ -104,6 +130,9 @@ class EditorActivity : AppCompatActivity() {
                         return@onSuccess
                     }
                     MainActivity.lastSelectedFileUri = targetUri
+                    MainActivity.lastExportedAudioUri = targetUri
+                    lastWaveformUri = null
+                    loadWaveformIfReady()
                     LocalHistoryStore.record(
                         this,
                         outInfo.displayName,
@@ -131,7 +160,16 @@ class EditorActivity : AppCompatActivity() {
 
         adapter = RecordAdapter(
             onClick = { item ->
-                Snackbar.make(binding.root, item.title, Snackbar.LENGTH_SHORT).show()
+                if (item.uriString.isNotEmpty()) {
+                    val uri = Uri.parse(item.uriString)
+                    MainActivity.lastSelectedFileUri = uri
+                    lastWaveformUri = null
+                    loadWaveformIfReady()
+                    
+                    Snackbar.make(binding.root, "Loaded: ${item.title}", Snackbar.LENGTH_SHORT).show()
+                } else {
+                    Snackbar.make(binding.root, item.title, Snackbar.LENGTH_SHORT).show()
+                }
             },
             onLongClick = { item ->
                 Snackbar.make(binding.root, "Selected: ${item.title}", Snackbar.LENGTH_SHORT).show()
@@ -144,10 +182,23 @@ class EditorActivity : AppCompatActivity() {
 
         audioHelper = AudioPlaybackHelper(this)
 
+        binding.waveformCanvasSlot.onSeekRequested = { targetMs ->
+            val uri = MainActivity.lastSelectedFileUri
+            if (uri != null) {
+                audioHelper?.seekTo(uri, targetMs)
+                binding.waveformCanvasSlot.setPositionMs(targetMs)
+            }
+        }
+        loadWaveformIfReady()
+
+        binding.inputStartMs.doOnTextChanged { _, _, _, _ -> updateWaveformTrimRange() }
+
+        binding.inputEndMs.doOnTextChanged { _, _, _, _ -> updateWaveformTrimRange() }
+
         binding.btnPreviewSelected.setOnClickListener {
             val uri = MainActivity.lastSelectedFileUri
             if (uri == null) {
-                Snackbar.make(binding.root, "Select an audio file first.", Snackbar.LENGTH_LONG).show()
+                Snackbar.make(binding.root, "Select an audio file first.", Snackbar.LENGTH_LONG).setAction("Import") { startActivity(Intent(this, ImportActivity::class.java)) }.show()
             } else {
                 val startMs = AudioPlaybackHelper.parseTimeMs(binding.inputStartMs.text?.toString().orEmpty()) ?: 0L
                 val endMs = AudioPlaybackHelper.parseTimeMs(binding.inputEndMs.text?.toString().orEmpty()) ?: 0L
@@ -155,6 +206,7 @@ class EditorActivity : AppCompatActivity() {
                     Snackbar.make(binding.root, "End time must be greater than start time.", Snackbar.LENGTH_SHORT).show()
                 } else {
                     audioHelper?.previewRange(uri, startMs, endMs)
+                    startPlayheadTicker()
                     Snackbar.make(binding.root, "Previewing from ${AudioPlaybackHelper.formatDurationMs(startMs)}", Snackbar.LENGTH_SHORT).show()
                 }
             }
@@ -185,12 +237,57 @@ class EditorActivity : AppCompatActivity() {
         }
         adapter?.submitList(rows)
     }
+
+    private fun updateWaveformTrimRange() {
+        val startMs = AudioPlaybackHelper.parseTimeMs(binding.inputStartMs.text?.toString().orEmpty()) ?: 0L
+        val endMs = AudioPlaybackHelper.parseTimeMs(binding.inputEndMs.text?.toString().orEmpty()) ?: 0L
+        binding.waveformCanvasSlot.setTrimRange(startMs, endMs)
+    }
+
+    private fun loadWaveformIfReady() {
+        val uri = MainActivity.lastSelectedFileUri ?: return
+        if (lastWaveformUri == uri) return
+        lastWaveformUri = uri
+        binding.waveformCanvasSlotCaption.text = "Decoding PCM waveform..."
+        workerExecutor.execute {
+            val info = SafStorageManager.readFileInfo(this, uri)
+            val (peaks, durationMs) = WaveformExtractor.extractPeaks(this, uri, 96)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                binding.waveformCanvasSlot.setWaveform(peaks, durationMs)
+                if (durationMs > 0L && binding.inputEndMs.text.isNullOrBlank()) {
+                    binding.inputEndMs.setText(AudioPlaybackHelper.formatDurationMs(durationMs))
+                }
+                updateWaveformTrimRange()
+                val durLabel = if (durationMs > 0L) AudioPlaybackHelper.formatDurationMs(durationMs) else "Unknown"
+                binding.waveformCanvasSlotCaption.text = "${info.displayName} · ${durLabel} · Tap waveform to seek"
+                
+            }
+        }
+    }
+
+    private fun startPlayheadTicker() {
+        playheadHandler.removeCallbacks(playheadRunnable)
+        playheadHandler.post(playheadRunnable)
+    }
+
+    private fun stopPlayheadTicker() {
+        playheadHandler.removeCallbacks(playheadRunnable)
+    }
     override fun onResume() {
         super.onResume()
         refreshJoinQueue()
+        loadWaveformIfReady()
+        if (audioHelper?.isPlaying() == true) startPlayheadTicker()
+    }
+
+    override fun onPause() {
+        stopPlayheadTicker()
+        super.onPause()
     }
 
     override fun onDestroy() {
+        stopPlayheadTicker()
         audioHelper?.release()
         audioHelper = null
         workerExecutor.shutdownNow()

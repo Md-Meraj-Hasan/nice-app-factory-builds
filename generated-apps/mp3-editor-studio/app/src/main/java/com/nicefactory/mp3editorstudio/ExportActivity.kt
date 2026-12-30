@@ -96,9 +96,9 @@ class ExportActivity : AppCompatActivity() {
         }
     }
     private fun refreshExportHistory() {
-        val rows = LocalHistoryStore.getAll(this).map { h ->
-            UiRecord(h.id, h.title, h.operation, h.uriString)
-        }
+        val rows = LocalHistoryStore.getAll(this)
+            .filter { !it.operation.startsWith("Effect") }
+            .map { h -> UiRecord(h.id, h.title, h.operation, h.uriString) }
         adapter?.submitList(rows)
     }
     override fun onResume() {
