@@ -41,6 +41,25 @@ class EditorActivity : AppCompatActivity() {
     }
     private val workerExecutor = Executors.newSingleThreadExecutor()
 
+    private val openEditorAudioLauncher = registerForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            SafStorageManager.persistReadPermission(this, uri)
+            MainActivity.lastSelectedFileUri = uri
+            MainActivity.lastOriginalAudioUri = uri
+            val info = SafStorageManager.readFileInfo(this, uri)
+            val meta = "${info.mimeType} · ${SafStorageManager.formatFileSize(info.sizeBytes)}"
+            if (MainActivity.selectedAudioQueue.none { it.uri == uri }) {
+                MainActivity.selectedAudioQueue.add(SelectedQueueItem(uri, info.displayName, meta))
+            }
+            lastWaveformUri = null
+            loadWaveformIfReady()
+            refreshJoinQueue()
+            Snackbar.make(binding.root, "Ready to edit: ${info.displayName}", Snackbar.LENGTH_SHORT).show()
+        }
+    }
+
     private val openMultipleAudioLauncher = registerForActivityResult(
         ActivityResultContracts.OpenMultipleDocuments()
     ) { uris ->
@@ -181,6 +200,10 @@ class EditorActivity : AppCompatActivity() {
         refreshJoinQueue()
 
         audioHelper = AudioPlaybackHelper(this)
+
+        binding.btnPickEditorAudio.setOnClickListener {
+            openEditorAudioLauncher.launch(arrayOf("audio/*"))
+        }
 
         binding.waveformCanvasSlot.onSeekRequested = { targetMs ->
             val uri = MainActivity.lastSelectedFileUri
