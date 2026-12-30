@@ -5,12 +5,9 @@ import android.net.Uri
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.widget.doOnTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.nicefactory.mp3editorstudio.databinding.ActivityMainBinding
-import com.nicefactory.mp3editorstudio.media.AudioPlaybackHelper
 import com.nicefactory.mp3editorstudio.permissions.PermissionHelper
 import com.nicefactory.mp3editorstudio.storage.LocalHistoryStore
 import com.nicefactory.mp3editorstudio.storage.SafStorageManager
@@ -24,7 +21,6 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private var adapter: RecordAdapter? = null
-    private var audioHelper: AudioPlaybackHelper? = null
     private var activeTempSessionId: String? = null
 
     private val permissionLauncher = registerForActivityResult(
@@ -33,6 +29,23 @@ class MainActivity : AppCompatActivity() {
         val denied = results.values.any { !it }
         if (denied) {
             Snackbar.make(binding.root, "Permission denied. You can still pick audio via SAF.", Snackbar.LENGTH_LONG).show()
+        }
+    }
+
+    private val openSingleAudioLauncher = registerForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            SafStorageManager.persistReadPermission(this, uri)
+            lastSelectedFileUri = uri
+            lastOriginalAudioUri = uri
+            val info = SafStorageManager.readFileInfo(this, uri)
+            val meta = "${info.mimeType} · ${SafStorageManager.formatFileSize(info.sizeBytes)}"
+            if (selectedAudioQueue.none { it.uri == uri }) {
+                selectedAudioQueue.add(SelectedQueueItem(uri, info.displayName, meta))
+            }
+            adapter?.addItem(info.displayName, meta, uri.toString())
+            Snackbar.make(binding.root, "Loaded audio: ${info.displayName}", Snackbar.LENGTH_SHORT).show()
         }
     }
 
@@ -57,75 +70,38 @@ class MainActivity : AppCompatActivity() {
                 Snackbar.make(binding.root, "Selected: ${item.title}", Snackbar.LENGTH_SHORT).show()
             }
         )
-        binding.recentRecordsList.layoutManager = LinearLayoutManager(this)
-        binding.recentRecordsList.adapter = adapter
+        binding.recentProjectsList.layoutManager = LinearLayoutManager(this)
+        binding.recentProjectsList.adapter = adapter
 
         refreshExportHistory()
 
-        binding.searchToolsInput.doOnTextChanged { text, _, _, _ ->
-            adapter?.filter(text?.toString().orEmpty())
+        binding.btnNewProject.setOnClickListener { openSingleAudioLauncher.launch(arrayOf("audio/*")) }
+
+        binding.navEditorCard.setOnClickListener {
+            startActivity(Intent(this, EditorActivity::class.java))
         }
 
-        audioHelper = AudioPlaybackHelper(this)
-
-        binding.toolCard1.setOnClickListener {
-            startActivity(Intent(this, RealMediaStoreAudioScActivity::class.java))
+        binding.navPreviewCard.setOnClickListener {
+            startActivity(Intent(this, PreviewActivity::class.java))
         }
 
-        binding.toolCard2.setOnClickListener {
-            startActivity(Intent(this, InternalSDCardSAFActivity::class.java))
+        binding.navImportCard.setOnClickListener {
+            startActivity(Intent(this, ImportActivity::class.java))
         }
 
-        binding.toolCard3.setOnClickListener {
-            startActivity(Intent(this, InteractivePCMWaveformActivity::class.java))
+        binding.navEffectsCard.setOnClickListener {
+            startActivity(Intent(this, EffectsActivity::class.java))
         }
 
-        binding.toolCard4.setOnClickListener {
-            val uri = lastSelectedFileUri
-            if (uri == null) {
-                Snackbar.make(binding.root, "Select an audio file first.", Snackbar.LENGTH_LONG).show()
-            } else {
-                audioHelper?.playUri(uri)
-                
-                
-            }
-        }
-
-        binding.toolCard5.setOnClickListener {
-            val input = android.widget.EditText(this).apply { hint = "Enter title..." }
-            MaterialAlertDialogBuilder(this)
-                .setTitle("Original vs Cut/Join Comparison Switcher")
-                .setView(input)
-                .setPositiveButton("Save") { _, _ ->
-                    val title = input.text?.toString()?.trim().orEmpty()
-                    if (title.isNotEmpty()) {
-                        adapter?.addItem(title, "Added locally")
-                    }
-                }
-                .setNegativeButton("Cancel", null)
-                .show()
+        binding.navExportCard.setOnClickListener {
+            startActivity(Intent(this, ExportActivity::class.java))
         }
 
         binding.navSettingsCard.setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
 
-        binding.fabPrimaryAction.setOnClickListener {
-            val input = android.widget.EditText(this).apply { hint = "Enter title..." }
-            MaterialAlertDialogBuilder(this)
-                .setTitle("Add Entry")
-                .setView(input)
-                .setPositiveButton("Save") { _, _ ->
-                    val title = input.text?.toString()?.trim().orEmpty()
-                    if (title.isNotEmpty()) {
-                        adapter?.addItem(title, "Added locally")
-                    }
-                }
-                .setNegativeButton("Cancel", null)
-                .show()
-        }
-
-        val missing = PermissionHelper.missingPermissions(this, arrayOf(*PermissionHelper.audioReadPermissions(), *PermissionHelper.notificationPermissionOrEmpty(), "android.permission.CAMERA", "android.permission.BLUETOOTH_CONNECT", "android.permission.BLUETOOTH_SCAN", "android.permission.USE_BIOMETRIC"))
+        val missing = PermissionHelper.missingPermissions(this, arrayOf(*PermissionHelper.audioReadPermissions(), *PermissionHelper.notificationPermissionOrEmpty()))
         if (missing.isNotEmpty()) {
             permissionLauncher.launch(missing)
         }
@@ -142,8 +118,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
-        audioHelper?.release()
-        audioHelper = null
         activeTempSessionId?.let { TempAttachmentManager.markSessionForCleanup(this, it) }
         super.onDestroy()
     }
